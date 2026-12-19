@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme:light">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six Sigma from Zero</title>
+<meta name="description" content="Learn Six Sigma and Lean from zero: pick the right certification, practice Yellow to Black Belt problems, build a real project charter, and write resume bullets that get you promoted.">
+<meta property="og:title" content="Six Sigma from Zero">
+<meta property="og:description" content="Learn Six Sigma and Lean from zero: pick the right certification, practice Yellow to Black Belt problems, build a real project charter, and write resume bullets that get you promoted.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@400;600&family=Martian+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--paper:#eef5e4;--grid:#e0ecd2;--grid2:#d0e2bc;--ink:#1f2a22;--soft:#5b6b5e;--card:#fff;--chip:#eef5e4;--ok:#2e9e4f;--bad:#e8604c;--warn:#e3a500}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 "Outfit",sans-serif;overflow-x:clip;min-height:100vh;background:
+ linear-gradient(var(--grid2) 1.5px,transparent 1.5px) 0 0/100px 100px,
+ linear-gradient(90deg,var(--grid2) 1.5px,transparent 1.5px) 0 0/100px 100px,
+ linear-gradient(var(--grid) 1px,transparent 1px) 0 0/20px 20px,
+ linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/20px 20px,var(--paper)}
+main{max-width:760px;margin:0 auto;padding:0 14px 40px}
+header{padding:30px 0 12px;text-align:center}
+h1{font:700 clamp(36px,8.5vw,60px)/1.05 "Fredoka",sans-serif;margin:0;color:var(--acc)}
+header p{margin:10px auto 0;color:var(--soft);max-width:48ch}
+h2{font:700 23px/1.2 "Fredoka",sans-serif;margin:0 0 6px}
+h3{font:600 19px/1.25 "Fredoka",sans-serif;margin:0 0 4px}
+.card{background:var(--card);border-radius:26px;padding:18px;box-shadow:0 14px 34px #2e4a2a22;margin-bottom:14px}
+.soft{color:var(--soft)}
+.small{font-size:14px;color:var(--soft)}
+.btn{-webkit-appearance:none;appearance:none;font:600 18px "Fredoka",sans-serif;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;color:#fff;background:var(--acc);box-shadow:0 4px 0 var(--accd)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--accd)}
+.btn.ghost{background:var(--chip);color:var(--ink);box-shadow:0 4px 0 var(--grid2)}
+.btn:disabled{opacity:.5;cursor:default}
+.chip{background:var(--chip);border-radius:14px;padding:7px 11px}
+.chip small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);font-weight:600}
+.chip b{font:700 20px "Martian Mono",monospace}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.mono{font-family:"Martian Mono",monospace}
+input[type=range]{width:100%;accent-color:var(--acc)}
+select{-webkit-appearance:auto;border:2px solid var(--grid2);border-radius:12px;padding:8px;font:16px "Outfit",sans-serif;background:#fff;color:var(--ink)}
+canvas{display:block;width:100%}
+.note{background:#fff7e0;border-radius:14px;padding:10px 14px;font-size:15px}
+.legal{background:#f6f8f3;border:1.5px solid var(--grid2);border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.5;color:var(--soft)}
+.legal b{color:var(--ink)}
+.src{font-size:13.5px;color:var(--soft)}
+.src a{color:inherit}
+footer{text-align:center;color:var(--soft);font-size:13px;margin-top:18px}
+footer a{color:inherit;font-weight:600}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--acc:#4f46e5;--accd:#3730a3}
+.belts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.belt{-webkit-appearance:none;appearance:none;border:2px solid var(--grid2);background:#fff;border-radius:16px;padding:8px 6px;font:600 15px "Fredoka",sans-serif;cursor:pointer;color:var(--ink)}
+.belt small{display:block;font:500 11px "Outfit",sans-serif;color:var(--soft)}
+.belt.on.b-Yellow{background:#fff6cc;border-color:#e3b800}
+.belt.on.b-Green{background:#e3f6e8;border-color:#2e9e4f}
+.belt.on.b-Black{background:#2b2b2b;border-color:#111;color:#fff}
+.belt.on.b-Black small{color:#ccc}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none;margin-bottom:6px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{-webkit-appearance:none;appearance:none;flex:none;border:2px solid var(--grid2);background:#fff;border-radius:999px;padding:7px 13px;font:600 14px "Outfit",sans-serif;cursor:pointer;color:var(--ink);white-space:nowrap}
+.tab.on{border-color:var(--acc);background:#eef0ff;color:var(--accd)}
+.tab .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#d5dccf;margin-left:6px;vertical-align:1px}
+.tab .dot.ok{background:var(--ok)}
+.score{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.score .chip{flex:1 1 90px}
+.prob{background:#f4f5ff;border-radius:18px;padding:14px 16px;font-size:16px}
+.prob h3{color:var(--accd);margin-bottom:6px}
+.prob table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0;background:#fff;border-radius:10px;overflow:hidden}
+.prob th,.prob td{padding:5px 5px;border-bottom:1px solid #e6e8f5;text-align:right}
+.prob th:first-child,.prob td:first-child{text-align:left}
+.prob td{font-family:"Martian Mono",monospace;font-size:12px}
+.q{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin:10px 0}
+.q label{font-weight:600;font-size:15px}
+.q label small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.q input{width:130px;border:2px solid var(--grid2);border-radius:12px;padding:8px 10px;font:600 16px "Martian Mono",monospace;background:#fff;color:var(--ink)}
+.q input.right{border-color:var(--ok);background:#e7f6ea}
+.q input.wrong{border-color:var(--bad);background:#fdebe7}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.work{display:none;margin-top:12px;background:#fff;border:1.5px dashed #c7cbef;border-radius:14px;padding:10px 14px;font-size:15px}
+.work.show{display:block;animation:rise .35s both}
+.work code,.mono2{font-family:"Martian Mono",monospace;font-size:13.5px}
+.fb{margin-top:8px;font-weight:600;min-height:22px}
+.cards{display:grid;gap:8px;margin-top:8px}
+.card2{background:#fff;border-radius:14px;padding:10px 12px;border:2px solid var(--grid2)}
+.card2.right{border-color:var(--ok);background:#f1faf3}
+.card2.wrong{border-color:var(--bad);background:#fff4f2}
+.card2 p{margin:0 0 6px;font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{-webkit-appearance:none;appearance:none;border:2px solid var(--grid2);background:#fff;border-radius:999px;padding:5px 10px;font:600 13px "Outfit",sans-serif;cursor:pointer;color:var(--ink)}
+.opts button.sel{border-color:var(--acc);background:#eef0ff}
+.opts button.ans{border-color:var(--ok);background:#e7f6ea}
+.opts button.bad{border-color:var(--bad);background:#fdebe7}
+.checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.checks label{display:flex;align-items:center;gap:5px;background:#fff;border:2px solid var(--grid2);border-radius:999px;padding:5px 11px;font-size:14px;cursor:pointer}
+.checks label.right{border-color:var(--ok);background:#e7f6ea}
+.checks label.wrong{border-color:var(--bad);background:#fdebe7}
+.checks input{accent-color:var(--acc)}
+svg.viz{width:100%;height:auto;display:block;margin-top:8px;background:#fff;border-radius:12px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:520px){.calc{grid-template-columns:1fr}.q{grid-template-columns:1fr}.q input{width:100%}}
+.calc .chip input{width:100%;border:0;background:transparent;font:700 18px "Martian Mono",monospace;color:var(--ink)}
+.ref p{margin:6px 0}
+.eq{font:600 13px "Martian Mono",monospace;background:#f4f5ff;border-radius:10px;padding:8px 10px;margin:6px 0;overflow-x:auto}
+
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;position:sticky;top:0;z-index:5;padding:8px 0;background:linear-gradient(var(--paper) 85%,transparent)}
+.nav button{-webkit-appearance:none;appearance:none;border:2px solid var(--grid2);background:#fff;border-radius:14px;padding:7px 4px;font:600 12.5px "Outfit",sans-serif;cursor:pointer;color:var(--ink);line-height:1.2}
+.nav button b{display:block;font:700 15px "Fredoka",sans-serif;color:var(--acc)}
+.nav button.on{border-color:var(--acc);background:#eef0ff}
+.sec{display:none}.sec.on{display:block}
+.path{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+.path div{background:#eef0ff;border-radius:12px;padding:8px 4px;text-align:center;font-size:12.5px;font-weight:600}
+.path div b{display:block;font:700 18px "Fredoka",sans-serif;color:var(--acc)}
+.dmaic{display:grid;gap:8px;margin-top:8px}
+.dmaic div{display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;background:#f7f8ff;border-radius:14px;padding:10px}
+.dmaic div span{width:42px;height:42px;border-radius:12px;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 20px "Fredoka",sans-serif}
+.dmaic p{margin:0;font-size:15px}
+.ladder{display:grid;gap:6px;margin-top:8px}
+.ladder div{display:grid;grid-template-columns:86px 1fr;gap:8px;align-items:center;font-size:14.5px}
+.ladder i{display:block;height:26px;border-radius:8px;font:600 12px/26px "Outfit";font-style:normal;text-align:center}
+.quizq{margin:12px 0}
+.quizq p{margin:0 0 6px;font-weight:600}
+.rec{display:none;margin-top:12px;border-radius:18px;padding:14px 16px;background:#eef0ff}
+.rec.show{display:block;animation:rise .4s both}
+.rec h3{color:var(--accd)}
+.ctable{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+.ctable th,.ctable td{border-bottom:1px solid #e3e6f3;padding:7px 5px;text-align:left;vertical-align:top}
+.ctable th{background:#f4f5ff;font-family:"Fredoka",sans-serif;font-weight:600}
+.tw{overflow-x:auto}
+.field{margin:10px 0}
+.field label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+.field label small{font-weight:400;color:var(--soft)}
+.field input,.field textarea,.field select{width:100%;border:2px solid var(--grid2);border-radius:12px;padding:9px 11px;font:15px "Outfit",sans-serif;background:#fff;color:var(--ink)}
+.field textarea{min-height:58px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:520px){.two{grid-template-columns:1fr}.nav button{font-size:10.5px}.nav button b{font-size:13px}}
+.out{background:#fff;border:2px solid #c7cbef;border-radius:16px;padding:12px 14px;font-size:15px;white-space:pre-wrap;margin-top:10px}
+.steps li{margin:7px 0}
+.tip{background:#fff7e0;border-radius:14px;padding:10px 14px;font-size:14.5px;margin-top:10px}
+.linkbtn{background:none;border:0;padding:0;color:var(--accd);text-decoration:underline;font:inherit;cursor:pointer}
+.saved{color:#2f7a45;min-height:1em;margin:4px 0 0}
+
+.vz{display:block;width:100%;max-width:470px;margin:12px auto 4px;height:auto}
+.vz text{font-family:"Outfit",sans-serif;fill:var(--ink);font-size:13px;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.vz .lw,.vz .lw2,.vz .ans{stroke:none}
+.vz .t{font:700 17px "Fredoka",sans-serif;fill:var(--acc)}
+.vz .s{font-size:12px;fill:var(--soft)}
+.vz .b{font-weight:700;font-size:14px}
+.vz .a{fill:var(--acc)}.vz .ad{fill:var(--accd)}
+.vz .wst{fill:#c9ccd6}.vz .xl{stroke:#e8604c;stroke-width:2.5;stroke-linecap:round}
+.vz .ln{stroke:var(--acc);stroke-width:2.5;fill:none}
+.vz .rg1{fill:#eef0ff}.vz .rg2{fill:#dde1ff}.vz .rg3{fill:#c7cdfb}.vz .dt{fill:#e8604c}
+.vz .ring{stroke:#c7cdfb;stroke-width:2.5;fill:none}
+.vz .sep{stroke:#e3e6f3;stroke-width:1.5}
+.vz .lw{fill:#fff;font:700 20px "Fredoka",sans-serif}.vz .lw2{fill:#fff;font-size:10.5px;font-weight:600}
+.vz .q{font-size:12.5px;font-weight:600;fill:var(--accd)}
+.vz .road{stroke:#dfe3f5;stroke-width:22;fill:none;stroke-linecap:round}.vz .roadc{stroke:#fff;stroke-width:2.5;stroke-dasharray:8 8;fill:none}
+.vz .stop{cursor:pointer}.vz .stop:hover circle,.vz .stop:focus circle{fill:var(--accd)}
+.vz .qb{fill:#f4f5ff;stroke:#c7cbef;stroke-width:1.5}.vz .ab{fill:var(--acc)}.vz .ab+text,.vz .ans{fill:#fff;font-weight:700;font-size:12.5px}
+.vz .q2{font-size:12.5px}.vz .yn{font-size:11px;fill:var(--soft);font-weight:600}
+.vz .st{font-size:11.5px;font-weight:600}
+.tmap{display:grid;gap:8px;margin-top:10px}
+.trow{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:start;background:#f7f8ff;border-radius:14px;padding:9px}
+.tl{width:38px;height:38px;border-radius:11px;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 19px "Fredoka",sans-serif}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.tchip{-webkit-appearance:none;appearance:none;border:0;border-radius:999px;padding:5px 11px;font:600 13px "Outfit",sans-serif;cursor:pointer;color:#1f2a22}
+.cY{background:#ffe98a}.cG{background:#9fdcae}.cB{background:#2b2b2b;color:#fff}
+.tleg{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--soft)}.tleg .tchip{cursor:default;padding:3px 9px;font-size:12px}
+.gantt{margin-top:10px;font-size:13px}
+.gh,.gr{display:grid;grid-template-columns:96px repeat(8,1fr);gap:3px;align-items:center;margin-bottom:5px}
+.gh span{font-size:11px;color:var(--soft);text-align:center}
+.gn{font-weight:700;font-size:13px}
+.gn small{display:block;font-weight:400;font-size:11.5px;color:var(--soft);line-height:1.2}
+.gbar{background:var(--acc);color:#fff;border-radius:8px;height:22px;font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gr .gn{grid-column:1}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1 class="r">Six Sigma from Zero</h1>
+<p class="r" style="animation-delay:.1s">Never heard of Six Sigma? Start here. Learn what it is, pick the right certification, practice every belt, run a real project, and turn it into a resume line and a promotion.</p>
+</header>
+<nav class="nav" id="nav">
+ <button data-s="start"><b>1</b>Start here</button>
+ <button data-s="cert"><b>2</b>Pick a cert</button>
+ <button data-s="practice"><b>3</b>Practice</button>
+ <button data-s="project"><b>4</b>Your project</button>
+ <button data-s="career"><b>5</b>Resume & promotion</button>
+</nav>
+
+<div class="sec" id="sec-start">
+<section class="card">
+ <h2>Six Sigma and Lean in 2 minutes</h2>
+ <p style="margin:0 0 6px"><b>Lean</b> is about cutting waste: steps, waiting and extra work that don't help the customer. <b>Six Sigma</b> is about cutting mistakes and variation using data. Together, "Lean Six Sigma" is a toolbox for making any process faster, cheaper and more reliable, in a factory, an office, a hospital or your own morning routine.</p>
+ <svg class="vz" viewBox="0 0 360 250" role="img" aria-label="Lean removes wasted steps; Six Sigma tightens results around the target"><defs><marker id="ah1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="a"/></marker></defs><text x="88.0" y="22.0" text-anchor="middle" class="t">Lean</text><text x="88.0" y="39.0" text-anchor="middle" class="s">cuts wasted steps</text><rect x="6" y="52" width="24" height="22" rx="5" class="a"/><rect x="34" y="52" width="24" height="22" rx="5" class="wst"/><path d="M40,58l12,10M52,58l-12,10" class="xl"/><rect x="62" y="52" width="24" height="22" rx="5" class="a"/><rect x="90" y="52" width="24" height="22" rx="5" class="wst"/><path d="M96,58l12,10M108,58l-12,10" class="xl"/><rect x="118" y="52" width="24" height="22" rx="5" class="wst"/><path d="M124,58l12,10M136,58l-12,10" class="xl"/><rect x="146" y="52" width="24" height="22" rx="5" class="a"/><text x="88.0" y="92.0" text-anchor="middle" class="s">Before: 6 steps</text><path d="M88,100V122" class="ln" marker-end="url(#ah1)"/><rect x="50" y="132" width="24" height="22" rx="5" class="a"/><rect x="78" y="132" width="24" height="22" rx="5" class="a"/><rect x="106" y="132" width="24" height="22" rx="5" class="a"/><text x="88.0" y="172.0" text-anchor="middle" class="s">After: 3 steps, faster</text><rect x="22" y="186" width="14" height="12" rx="3" class="wst"/><text x="42.0" y="196.0" text-anchor="start" class="s">= waste: waiting,</text><text x="42.0" y="211.0" text-anchor="start" class="s">moving, rework</text><text x="272.0" y="22.0" text-anchor="middle" class="t">Six Sigma</text><text x="272.0" y="39.0" text-anchor="middle" class="s">cuts misses (variation)</text><circle cx="228" cy="102" r="36" class="rg1"/><circle cx="228" cy="102" r="24" class="rg2"/><circle cx="228" cy="102" r="12" class="rg3"/><circle cx="203" cy="92" r="3.2" class="dt"/><circle cx="246" cy="80" r="3.2" class="dt"/><circle cx="220" cy="126" r="3.2" class="dt"/><circle cx="256" cy="114" r="3.2" class="dt"/><circle cx="198" cy="118" r="3.2" class="dt"/><circle cx="233" cy="72" r="3.2" class="dt"/><circle cx="242" cy="128" r="3.2" class="dt"/><circle cx="210" cy="78" r="3.2" class="dt"/><circle cx="258" cy="96" r="3.2" class="dt"/><circle cx="224" cy="108" r="3.2" class="dt"/><text x="228.0" y="155.0" text-anchor="middle" class="s">Before</text><circle cx="316" cy="102" r="36" class="rg1"/><circle cx="316" cy="102" r="24" class="rg2"/><circle cx="316" cy="102" r="12" class="rg3"/><circle cx="313" cy="104" r="3.2" class="dt"/><circle cx="320" cy="99" r="3.2" class="dt"/><circle cx="318" cy="107" r="3.2" class="dt"/><circle cx="311" cy="98" r="3.2" class="dt"/><circle cx="322" cy="105" r="3.2" class="dt"/><circle cx="314" cy="96" r="3.2" class="dt"/><circle cx="319" cy="103" r="3.2" class="dt"/><circle cx="310" cy="106" r="3.2" class="dt"/><circle cx="317" cy="100" r="3.2" class="dt"/><circle cx="321" cy="108" r="3.2" class="dt"/><text x="316.0" y="155.0" text-anchor="middle" class="s">After</text><text x="272.0" y="180.0" text-anchor="middle" class="s">Same aim, fewer misses</text><text x="272.0" y="196.0" text-anchor="middle" class="s">= fewer defects</text><line x1="10" y1="222" x2="350" y2="222" class="sep"/><text x="180.0" y="244.0" text-anchor="middle" class="b">Lean Six Sigma = faster AND fewer mistakes</text></svg>
+ <p style="margin:10px 0 0">The core method has five steps, called <b>DMAIC</b>. Here's the idea on a problem everyone has: <i>"I'm late to work too often."</i></p>
+ <svg class="vz" viewBox="0 0 360 305" role="img" aria-label="DMAIC loop: Define, Measure, Analyze, Improve, Control, then repeat"><defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="a"/></marker></defs><circle cx="180" cy="150" r="105" class="ring"/><path d="M229.3,57.3A105,105 0 0 1 244.6,67.3" class="ln" marker-end="url(#ah2)"/><path d="M283.4,168.2A105,105 0 0 1 278.7,185.9" class="ln" marker-end="url(#ah2)"/><path d="M194.6,254.0A105,105 0 0 1 176.3,254.9" class="ln" marker-end="url(#ah2)"/><path d="M85.6,196.0A105,105 0 0 1 79.1,178.9" class="ln" marker-end="url(#ah2)"/><path d="M107.1,74.5A105,105 0 0 1 121.3,63.0" class="ln" marker-end="url(#ah2)"/><circle cx="180.0" cy="45.0" r="33" class="a"/><text x="180.0" y="47.0" text-anchor="middle" class="lw">D</text><text x="180.0" y="63.0" text-anchor="middle" class="lw2">Define</text><text x="180.0" y="95.0" text-anchor="middle" class="q">What's wrong?</text><circle cx="279.9" cy="117.6" r="33" class="a"/><text x="279.9" y="119.6" text-anchor="middle" class="lw">M</text><text x="279.9" y="135.6" text-anchor="middle" class="lw2">Measure</text><text x="279.9" y="167.6" text-anchor="middle" class="q">How bad is it?</text><circle cx="241.7" cy="234.9" r="33" class="a"/><text x="241.7" y="236.9" text-anchor="middle" class="lw">A</text><text x="241.7" y="252.9" text-anchor="middle" class="lw2">Analyze</text><text x="241.7" y="284.9" text-anchor="middle" class="q">Why does it happen?</text><circle cx="118.3" cy="234.9" r="33" class="a"/><text x="118.3" y="236.9" text-anchor="middle" class="lw">I</text><text x="118.3" y="252.9" text-anchor="middle" class="lw2">Improve</text><text x="118.3" y="284.9" text-anchor="middle" class="q">What fixes it?</text><circle cx="80.1" cy="117.6" r="33" class="a"/><text x="80.1" y="119.6" text-anchor="middle" class="lw">C</text><text x="80.1" y="135.6" text-anchor="middle" class="lw2">Control</text><text x="80.1" y="167.6" text-anchor="middle" class="q">How do we keep it?</text><text x="180.0" y="148.0" text-anchor="middle" class="t">DMAIC</text><text x="180.0" y="166.0" text-anchor="middle" class="s">repeat ↻</text></svg>
+ <div class="dmaic">
+  <div><span>D</span><p><b>Define</b> the problem clearly. "I was late 7 of the last 20 workdays. Goal: 1 or fewer per month."</p></div>
+  <div><span>M</span><p><b>Measure</b> what's really happening. Log wake-up time, leave time and minutes late for two weeks.</p></div>
+  <div><span>A</span><p><b>Analyze</b> for the root cause. The data shows late days are the days you search for keys and lunch in the morning.</p></div>
+  <div><span>I</span><p><b>Improve</b> with a fix aimed at that cause. Pack lunch at night, put a key hook by the door.</p></div>
+  <div><span>C</span><p><b>Control</b> so it stays fixed. A checklist on the door, and keep logging for a month.</p></div>
+ </div>
+ <p class="small" style="margin:10px 0 0">Some projects build something new instead of fixing something old. Those use a cousin method called DMADV (Define, Measure, Analyze, Design, Verify).</p>
+</section>
+<section class="card">
+ <h2>The belts</h2>
+ <p style="margin:0 0 4px" class="soft">Like karate, each belt means more skill. You don't have to go in order with every certifier.</p>
+ <div class="ladder">
+  <div><i style="background:#f1f1ee">White</i>Knows the basic ideas and vocabulary.</div>
+  <div><i style="background:#ffe98a">Yellow</i>Helps on improvement teams; knows the main tools and simple metrics.</div>
+  <div><i style="background:#9fdcae">Green</i>Runs smaller projects and does the data analysis, often part-time next to a regular job.</div>
+  <div><i style="background:#2b2b2b;color:#fff">Black</i>Leads bigger projects, coaches Green Belts, uses advanced statistics.</div>
+  <div><i style="background:#7c3aed;color:#fff">Master Black</i>Trains and leads Black Belts across a company.</div>
+ </div>
+</section>
+<section class="card">
+ <h2>Your path in this tool</h2>
+ <svg class="vz" viewBox="0 0 360 335" role="img" aria-label="Your path: learn, pick a cert, practice, do a real project, show it off"><defs><marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="a"/></marker></defs><path d="M60,38 C228.0,38 132.0,103 300,103 C132.0,103 228.0,168 60,168 C228.0,168 132.0,233 300,233 C132.0,233 228.0,298 60,298" class="road"/><path d="M60,38 C228.0,38 132.0,103 300,103 C132.0,103 228.0,168 60,168 C228.0,168 132.0,233 300,233 C132.0,233 228.0,298 60,298" class="roadc"/><g class="stop" data-go="start" tabindex="0" role="button"><circle cx="60" cy="38" r="21" class="a"/><text x="60.0" y="44.0" text-anchor="middle" class="lw">1</text><text x="90.0" y="36.0" text-anchor="start" class="b">Learn the idea</text><text x="90.0" y="53.0" text-anchor="start" class="s">10 minutes, free</text></g><g class="stop" data-go="cert" tabindex="0" role="button"><circle cx="300" cy="103" r="21" class="a"/><text x="300.0" y="109.0" text-anchor="middle" class="lw">2</text><text x="270.0" y="101.0" text-anchor="end" class="b">Pick a cert</text><text x="270.0" y="118.0" text-anchor="end" class="s">4 questions, $0 to $483</text></g><g class="stop" data-go="practice" tabindex="0" role="button"><circle cx="60" cy="168" r="21" class="a"/><text x="60.0" y="174.0" text-anchor="middle" class="lw">3</text><text x="90.0" y="166.0" text-anchor="start" class="b">Practice</text><text x="90.0" y="183.0" text-anchor="start" class="s">2 to 6 weeks</text></g><g class="stop" data-go="project" tabindex="0" role="button"><circle cx="300" cy="233" r="21" class="a"/><text x="300.0" y="239.0" text-anchor="middle" class="lw">4</text><text x="270.0" y="231.0" text-anchor="end" class="b">Do a real project</text><text x="270.0" y="248.0" text-anchor="end" class="s">4 to 8 weeks</text></g><g class="stop" data-go="career" tabindex="0" role="button"><circle cx="60" cy="298" r="21" class="a"/><text x="60.0" y="304.0" text-anchor="middle" class="lw">5</text><text x="90.0" y="296.0" text-anchor="start" class="b">Show it off</text><text x="90.0" y="313.0" text-anchor="start" class="s">Resume, LinkedIn, raise</text></g></svg>
+ <p style="margin:0">The certificate opens the door. <b>A real project with real numbers</b> is what gets you hired or promoted. This tool walks you through both.</p>
+ <div class="row"><button class="btn" data-go="cert">Next: pick a cert →</button></div>
+</section>
+</div>
+
+<div class="sec" id="sec-cert">
+<section class="card">
+ <h2>The big picture: which cert?</h2>
+ <svg class="vz" viewBox="0 0 360 392" role="img" aria-label="Flowchart for choosing a Six Sigma certification"><defs><marker id="ah4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="a"/></marker></defs><rect x="4" y="8" width="214" height="52" rx="12" class="qb"/><text x="111.0" y="30.0" text-anchor="middle" class="q2">Does your employer or target</text><text x="111.0" y="47.0" text-anchor="middle" class="q2">job name a certifier?</text><path d="M218,34H238" class="ln" marker-end="url(#ah4)"/><text x="228.0" y="27.0" text-anchor="middle" class="yn">Yes</text><rect x="244" y="12" width="112" height="44" rx="12" class="ab"/><text x="300.0" y="39.0" text-anchor="middle" class="ans">Take that one</text><path d="M111,60V84" class="ln" marker-end="url(#ah4)"/><text x="122.0" y="76.0" text-anchor="start" class="yn">No</text><rect x="4" y="88" width="214" height="52" rx="12" class="qb"/><text x="111.0" y="110.0" text-anchor="middle" class="q2">3+ years full-time paid work</text><text x="111.0" y="127.0" text-anchor="middle" class="q2">and a quality career goal?</text><path d="M218,114H238" class="ln" marker-end="url(#ah4)"/><text x="228.0" y="107.0" text-anchor="middle" class="yn">Yes</text><rect x="244" y="92" width="112" height="44" rx="12" class="ab"/><text x="300.0" y="111.0" text-anchor="middle" class="ans">ASQ Green</text><text x="300.0" y="128.0" text-anchor="middle" class="ans">Belt</text><path d="M111,140V164" class="ln" marker-end="url(#ah4)"/><text x="122.0" y="156.0" text-anchor="start" class="yn">No</text><rect x="4" y="168" width="214" height="52" rx="12" class="qb"/><text x="111.0" y="190.0" text-anchor="middle" class="q2">Want the cheapest start,</text><text x="111.0" y="207.0" text-anchor="middle" class="q2">open book, under $150?</text><path d="M218,194H238" class="ln" marker-end="url(#ah4)"/><text x="228.0" y="187.0" text-anchor="middle" class="yn">Yes</text><rect x="244" y="172" width="112" height="44" rx="12" class="ab"/><text x="300.0" y="191.0" text-anchor="middle" class="ans">CSSC Yellow,</text><text x="300.0" y="208.0" text-anchor="middle" class="ans">then Green</text><path d="M111,220V244" class="ln" marker-end="url(#ah4)"/><text x="122.0" y="236.0" text-anchor="start" class="yn">No</text><rect x="4" y="248" width="214" height="52" rx="12" class="qb"/><text x="111.0" y="270.0" text-anchor="middle" class="q2">Want a closed-book,</text><text x="111.0" y="287.0" text-anchor="middle" class="q2">proctored test?</text><path d="M218,274H238" class="ln" marker-end="url(#ah4)"/><text x="228.0" y="267.0" text-anchor="middle" class="yn">Yes</text><rect x="244" y="252" width="112" height="44" rx="12" class="ab"/><text x="300.0" y="271.0" text-anchor="middle" class="ans">IASSC Green</text><text x="300.0" y="288.0" text-anchor="middle" class="ans">Belt</text><path d="M111,300V324" class="ln" marker-end="url(#ah4)"/><text x="122.0" y="316.0" text-anchor="start" class="yn">No</text><rect x="4" y="328" width="214" height="44" rx="12" class="ab"/><text x="111.0" y="355.0" text-anchor="middle" class="ans">CSSC Green Belt</text><text x="290.0" y="346.0" text-anchor="middle" class="s">Simplified.</text><text x="290.0" y="362.0" text-anchor="middle" class="s">Reasons below ↓</text></svg>
+</section>
+<section class="card">
+ <h2>Which certification should you take?</h2>
+ <p class="small" style="margin:0">There's no single official Six Sigma license. Several organizations certify, and employers recognize different ones. Answer 4 questions.</p>
+ <div class="quizq"><p>1. How many years of full-time, paid work experience do you have?</p><div class="opts" id="cq0"><button data-v="Less than 3">Less than 3</button><button data-v="3 or more">3 or more</button></div></div>
+ <div class="quizq"><p>2. What's your budget for the exam?</p><div class="opts" id="cq1"><button data-v="Under $150">Under $150</button><button data-v="$150 to $500">$150 to $500</button><button data-v="My employer will pay">My employer will pay</button></div></div>
+ <div class="quizq"><p>3. What's your main goal?</p><div class="opts" id="cq2"><button data-v="Learn the basics fast">Learn the basics fast</button><button data-v="Add a credential to my resume quickly">Add a credential to my resume quickly</button><button data-v="Build a quality or operations career">Build a quality or operations career</button><button data-v="Lead improvement projects">Lead improvement projects</button></div></div>
+ <div class="quizq"><p>4. Does your employer, or the jobs you want, name a certifier?</p><div class="opts" id="cq3"><button data-v="No / not sure">No / not sure</button><button data-v="Yes: ASQ">Yes: ASQ</button><button data-v="Yes: IASSC">Yes: IASSC</button><button data-v="Yes: CSSC">Yes: CSSC</button></div></div>
+ <div class="rec" id="rec"></div>
+</section>
+<section class="card">
+ <h2>The three big certifiers compared</h2>
+ <div class="tw"><table class="ctable">
+  <tr><th></th><th>CSSC</th><th>ASQ</th><th>IASSC</th></tr>
+  <tr><td><b>Prerequisites</b></td><td>None for standard Yellow, Green, Black</td><td>Green: 3 years full-time paid experience in the topics. Black: completed project(s) with signed affidavit, plus experience</td><td>None</td></tr>
+  <tr><td><b>Exam</b></td><td>Open book, online. Yellow 50 Q / 1 h, Green 100 Q / 2 h, Black 150 Q / 3 h, 70% to pass</td><td>Open book, computer-based at a test center or remote, in set monthly windows</td><td>Closed book, proctored online. Green: 100 Q / 3 h, 70% to pass</td></tr>
+  <tr><td><b>Exam fee (USD)</b></td><td>Yellow $99 · Green about $159 to $195 · Black $295 · White free</td><td>Yellow $434 · Green $483 (members save $100)</td><td>Green $350</td></tr>
+  <tr><td><b>Renewal</b></td><td>Lifetime, no renewal</td><td>Yellow and Green lifetime; Black renews every 3 years</td><td>Every 3 years (recertification exam)</td></tr>
+  <tr><td><b>Best for</b></td><td>Starting out, tight budget, learning fast</td><td>Quality careers where ASQ is named; most demanding</td><td>Proving knowledge in a closed-book test</td></tr>
+ </table></div>
+ <p class="src" style="margin:8px 0 0">Fees and rules change. Confirm on each site before paying: <a href="https://www.sixsigmacouncil.org/" target="_blank" rel="noopener">CSSC</a> · <a href="https://www.asq.org/cert/catalog/six-sigma" target="_blank" rel="noopener">ASQ</a> · <a href="https://www.peoplecert.org/browse-certifications/Lean-Six-Sigma/IASSC-Lean-Six-Sigma-43" target="_blank" rel="noopener">IASSC (PeopleCert)</a>. Checked December 2026. Many employers also run their own belt programs, and some pay for exams, so ask HR first.</p>
+</section>
+</div>
+
+<div class="sec" id="sec-practice">
+<section class="card"><h2>Which tool for which step?</h2><p class="small" style="margin:0">Every practice lab, placed on the DMAIC map. Tap one to jump to it.</p><div class="tmap"><div class="trow"><span class="tl">D</span><div><b>Define</b> <span class="small">Pick the problem worth fixing</span><div class="tchips"><button class="tchip cY" data-belt="Yellow" data-k="pareto">Pareto</button><button class="tchip cY" data-belt="Yellow" data-k="coq">Cost of quality</button><button class="tchip cY" data-belt="Yellow" data-k="cpm">Critical path</button></div></div></div><div class="trow"><span class="tl">M</span><div><b>Measure</b> <span class="small">Put a number on it</span><div class="tchips"><button class="tchip cY" data-belt="Yellow" data-k="sigma">Sigma & DPMO</button><button class="tchip cY" data-belt="Yellow" data-k="yield">FTY vs RTY</button><button class="tchip cY" data-belt="Yellow" data-k="sd">Standard deviation</button><button class="tchip cG" data-belt="Green" data-k="cap">Capability</button><button class="tchip cG" data-belt="Green" data-k="ss">Sample size</button><button class="tchip cG" data-belt="Green" data-k="dist">Binomial & Poisson</button></div></div></div><div class="trow"><span class="tl">A</span><div><b>Analyze</b> <span class="small">Find the real cause</span><div class="tchips"><button class="tchip cY" data-belt="Yellow" data-k="muda">7 wastes</button><button class="tchip cB" data-belt="Black" data-k="vsm">Value stream</button><button class="tchip cG" data-belt="Green" data-k="hyp">Hypothesis test</button><button class="tchip cG" data-belt="Green" data-k="reg">Regression</button><button class="tchip cB" data-belt="Black" data-k="anova">One-way ANOVA</button></div></div></div><div class="trow"><span class="tl">I</span><div><b>Improve</b> <span class="small">Test fixes</span><div class="tchips"><button class="tchip cB" data-belt="Black" data-k="doe">2² DOE</button></div></div></div><div class="trow"><span class="tl">C</span><div><b>Control</b> <span class="small">Keep it fixed</span><div class="tchips"><button class="tchip cG" data-belt="Green" data-k="spc">Control chart</button></div></div></div></div><div class="tleg"><span class="tchip cY">Yellow</span><span class="tchip cG">Green</span><span class="tchip cB">Black</span> belt level</div></section>
+
+<section class="card">
+ <div class="belts" id="belts"></div>
+ <div class="tabs" id="tabs"></div>
+ <div class="score">
+  <div class="chip"><small>Correct this session</small><b id="sc">0 / 0</b></div>
+  <div class="chip"><small>Best streak</small><b id="st">0</b></div>
+ </div>
+ <div id="mod"></div>
+</section>
+
+<section class="card ref">
+ <h2>Quick reference</h2>
+ <div class="eq">DPU = defects ÷ units</div>
+ <div class="eq">DPMO = defects ÷ (units × opportunities per unit) × 1,000,000</div>
+ <div class="eq">Yield = (opportunities − defects) ÷ opportunities</div>
+ <div class="eq">Sigma level = Z(yield) + 1.5 &nbsp;(1.5σ long-term shift convention)</div>
+ <div class="eq">FTY (step) = good units out ÷ units in &nbsp;·&nbsp; FTY (chain) = product of steps</div>
+ <div class="eq">RTY (step) = (units in − scrap − rework) ÷ units in &nbsp;·&nbsp; RTY (chain) = product of steps</div>
+ <div class="eq">s (sample) = √[ Σ(x − x̄)² ÷ (n − 1) ] &nbsp;·&nbsp; σ (population) = √[ Σ(x − μ)² ÷ N ]</div>
+ <div class="eq">CoPQ = internal failure + external failure &nbsp;·&nbsp; CoQ = CoPQ + prevention + appraisal</div>
+ <div class="eq">Cp = (USL − LSL) ÷ 6σ &nbsp;·&nbsp; Cpk = min(USL − μ, μ − LSL) ÷ 3σ</div>
+ <div class="eq">I chart: UCL/LCL = x̄ ± 2.66 × average moving range</div>
+ <div class="eq">Welch t = (x̄₁ − x̄₂) ÷ √(s₁²/n₁ + s₂²/n₂)</div>
+ <div class="eq">Slope = Sxy ÷ Sxx &nbsp;·&nbsp; r = Sxy ÷ √(Sxx·Syy)</div>
+ <div class="eq">n (mean) = (zσ ÷ E)² &nbsp;·&nbsp; n (proportion) = z²p(1 − p) ÷ E²</div>
+ <div class="eq">F = (SSB ÷ df_between) ÷ (SSW ÷ df_within)</div>
+ <div class="eq">Takt = available time ÷ demand &nbsp;·&nbsp; PCE = value-added time ÷ lead time</div>
+ <p class="small">Topics follow the belt scopes published by the Council for Six Sigma Certification: Yellow = Chapters 1 to 12, Green = 1 to 25, Black = 1 to 34 of its guide. Problems, wording and code are original. Study from the official guide for exam details.</p>
+</section>
+
+</div>
+
+<div class="sec" id="sec-project">
+<section class="card"><h2>What a project looks like</h2><p class="small" style="margin:0">A typical small project, about 2 hours a week for 8 weeks.</p><div class="gantt"><div class="gh"><span></span><span>Wk 1</span><span>Wk 2</span><span>Wk 3</span><span>Wk 4</span><span>Wk 5</span><span>Wk 6</span><span>Wk 7</span><span>Wk 8</span></div><div class="gr"><span class="gn">Define<small>Charter, sponsor</small></span><span class="gbar" style="grid-column:2/3"></span></div><div class="gr"><span class="gn">Measure<small>Baseline data</small></span><span class="gbar" style="grid-column:2/5"></span></div><div class="gr"><span class="gn">Analyze<small>Root cause</small></span><span class="gbar" style="grid-column:4/6"></span></div><div class="gr"><span class="gn">Improve<small>Try the fix</small></span><span class="gbar" style="grid-column:6/8"></span></div><div class="gr"><span class="gn">Control<small>Lock it in, report</small></span><span class="gbar" style="grid-column:8/10"></span></div></div></section>
+<section class="card">
+ <h2>Turn your own problem into a project</h2>
+ <p class="small" style="margin:0">Fill in what you can. You'll get a one-page project charter you can show your boss, save for interviews, or use at home. Try an example first:</p>
+ <div class="row" id="ex"><button class="btn ghost" data-ex="work">Work: shop scrap</button><button class="btn ghost" data-ex="office">Office: slow approvals</button><button class="btn ghost" data-ex="life">Life: late mornings</button></div>
+ <div class="field"><label>Project name</label><input id="p_name" placeholder="Cut rework on bracket line"></div>
+ <div class="field"><label>Problem <small>What's wrong, where, since when, how bad. Facts, no blame, no solution yet.</small></label><textarea id="p_prob"></textarea></div>
+ <div class="two"><div class="field"><label>Metric <small>What you'll count</small></label><input id="p_metric" placeholder="% of parts reworked"></div><div class="field"><label>Unit</label><input id="p_unit" placeholder="%"></div></div>
+ <div class="two"><div class="field"><label>Baseline <small>Today's number</small></label><input id="p_base" inputmode="decimal"></div><div class="field"><label>Goal</label><input id="p_goal" inputmode="decimal"></div></div>
+ <div class="field"><label>Deadline</label><input id="p_date" placeholder="8 weeks"></div>
+ <div class="field"><label>In scope / out of scope</label><input id="p_scope" placeholder="Line 2 only, first shift; not supplier issues"></div>
+ <div class="field"><label>5 Whys <small>Ask "why?" until you hit a cause you can act on</small></label>
+  <input id="w1" placeholder="Why 1"><input id="w2" placeholder="Why 2" style="margin-top:4px"><input id="w3" placeholder="Why 3" style="margin-top:4px"><input id="w4" placeholder="Why 4" style="margin-top:4px"><input id="w5" placeholder="Why 5" style="margin-top:4px"></div>
+ <div class="field"><label>Fix to try <small>Aimed at the root cause</small></label><textarea id="p_fix"></textarea></div>
+ <div class="field"><label>How you'll keep it fixed <small>Checklist, error-proofing, chart, owner</small></label><textarea id="p_ctrl"></textarea></div>
+ <div class="field"><label>Money or time saved per year <small>Optional estimate, show your math</small></label><input id="p_save" placeholder="about $12,000 (40 hrs/month × $25/hr)"></div>
+ <div class="row"><button class="btn" id="mk">Make my charter</button><button class="btn ghost" id="cp">Copy</button><button class="btn ghost" id="dl1">Download my plan</button></div>
+ <p class="small saved" id="sv1"></p>
+ <div class="out" id="charter" style="display:none"></div>
+ <p class="small">Your answers save automatically in this browser on this device only. Nothing is sent anywhere. Use "Download my plan" to keep a copy or move to another device. <button class="linkbtn" id="clr">Clear my saved answers</button></p>
+ <div class="tip"><b>Pick a good first project:</b> something that bugs your boss, repeats often, can be counted, and can be fixed in 4 to 8 weeks without big money. Avoid huge, political or "boil the ocean" problems.</div>
+</section>
+</div>
+
+<div class="sec" id="sec-career">
+<section class="card">
+ <h2>Resume bullet builder</h2>
+ <p class="small" style="margin:0">The best bullets have a strong verb, a number before and after, the tool you used, and the impact.</p>
+ <div class="two"><div class="field"><label>Verb</label><select id="b_verb"><option>Reduced</option><option>Increased</option><option>Cut</option><option>Improved</option><option>Eliminated</option><option>Shortened</option></select></div><div class="field"><label>What</label><input id="b_what" placeholder="assembly rework rate"></div></div>
+ <div class="two"><div class="field"><label>Before</label><input id="b_from" inputmode="decimal" placeholder="12"></div><div class="field"><label>After</label><input id="b_to" inputmode="decimal" placeholder="4"></div></div>
+ <div class="two"><div class="field"><label>Unit</label><input id="b_unit" placeholder="%"></div><div class="field"><label>Time frame</label><input id="b_time" placeholder="in 8 weeks"></div></div>
+ <div class="field"><label>How <small>Method or tool</small></label><input id="b_how" placeholder="leading a DMAIC project with Pareto and 5 Whys analysis"></div>
+ <div class="field"><label>Impact <small>Optional</small></label><input id="b_imp" placeholder="saving about $18K per year"></div>
+ <div class="row"><button class="btn" id="bb">Build bullet</button><button class="btn ghost" id="bc">Copy</button><button class="btn ghost" id="dl2">Download my plan</button></div>
+ <p class="small saved" id="sv2"></p>
+ <div class="out" id="bullet" style="display:none"></div>
+ <div class="tip"><b>Only use numbers you can explain in an interview.</b> If you estimated a saving, keep your math. "Helped" or "supported" is fine when you were part of a team. Interviewers ask follow-up questions.</div>
+ <h3 style="margin-top:14px">How to list the certificate</h3>
+ <div class="out">Certifications
+Six Sigma Yellow Belt, Council for Six Sigma Certification (CSSC), 2027</div>
+ <p class="small">Write the certifier and year. List it only after you pass, never "in progress" as if earned. "Studying for Six Sigma Green Belt (expected June 2027)" is honest and fine.</p>
+</section>
+<section class="card">
+ <h2>The promotion playbook</h2>
+ <svg class="vz" viewBox="0 0 360 230" role="img" aria-label="Promotion staircase"><defs><marker id="ah7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="a"/></marker></defs><rect x="6" y="178" width="66" height="34" rx="6" class="a" opacity="0.45"/><text x="39.0" y="155.0" text-anchor="middle" class="st">Do your</text><text x="39.0" y="169.0" text-anchor="middle" class="st">job</text><text x="39.0" y="206.0" text-anchor="middle" class="lw">1</text><rect x="76" y="146" width="66" height="66" rx="6" class="a" opacity="0.58"/><text x="109.0" y="123.0" text-anchor="middle" class="st">Find a</text><text x="109.0" y="137.0" text-anchor="middle" class="st">problem</text><text x="109.0" y="206.0" text-anchor="middle" class="lw">2</text><rect x="146" y="114" width="66" height="98" rx="6" class="a" opacity="0.71"/><text x="179.0" y="91.0" text-anchor="middle" class="st">Measure</text><text x="179.0" y="105.0" text-anchor="middle" class="st">and fix it</text><text x="179.0" y="206.0" text-anchor="middle" class="lw">3</text><rect x="216" y="82" width="66" height="130" rx="6" class="a" opacity="0.84"/><text x="249.0" y="59.0" text-anchor="middle" class="st">Show the</text><text x="249.0" y="73.0" text-anchor="middle" class="st">$ saved</text><text x="249.0" y="206.0" text-anchor="middle" class="lw">4</text><rect x="286" y="50" width="66" height="162" rx="6" class="ad" opacity="0.97"/><text x="319.0" y="27.0" text-anchor="middle" class="st">Ask for</text><text x="319.0" y="41.0" text-anchor="middle" class="st">more ★</text><text x="319.0" y="206.0" text-anchor="middle" class="lw">5</text></svg>
+ <ol class="steps">
+  <li><b>Find a pain your boss already cares about.</b> Ask: "What's the most annoying recurring problem on our team?"</li>
+  <li><b>Measure it before you touch it.</b> Two to four weeks of baseline data. No baseline, no proof.</li>
+  <li><b>Get a sponsor.</b> "Can I spend two hours a week on this for 8 weeks?" Your boss now owns the win with you.</li>
+  <li><b>Keep scope small.</b> One line, one form, one shift. Finish fast, then grow.</li>
+  <li><b>Run DMAIC</b> and keep a one-page charter (section 4) updated.</li>
+  <li><b>Measure after.</b> Same metric, same way, for the same length of time.</li>
+  <li><b>Share it in 5 minutes:</b> problem, baseline, cause, fix, result, savings. One slide or one page.</li>
+  <li><b>Turn it into a bullet</b> (above) and add it to your resume and LinkedIn.</li>
+  <li><b>Ask for the next step with evidence:</b> "I saved us about $X. I'd like to lead the next one, and talk about a role that does this."</li>
+  <li><b>Repeat.</b> Two or three documented wins plus a belt is a strong case for a raise, promotion or new job.</li>
+ </ol>
+ <div class="tip"><b>Works anywhere:</b> retail (checkout waits, stock-outs), healthcare (patient wait times, form errors), food service (ticket times, waste), office (approval delays, data entry errors), school (missed deadlines). Every job has a process, and every process can be measured.</div>
+</section>
+</div>
+<footer>Made by Wasima Raisha Hussain<br>Independent practice tool. Not affiliated with or endorsed by the Council for Six Sigma Certification (CSSC). All problems are original.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)],shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const f=(x,d=2)=>Number(x).toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:0});
+// Acklam inverse normal
+function ppf(p){const a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924],b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857],c=[-.00778489400243029,-.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878],d=[.00778469570904146,.32246712907004,2.445134137143,3.75440866190742];const pl=.02425,ph=1-pl;let q,r;
+ if(p<pl){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
+ if(p<=ph){q=p-.5;r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)}
+ q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
+const sigmaOf=y=>y>=1?6+1.5:ppf(y)+1.5;
+let right=0,total=0,streak=0,best=0;const done={};
+try{best=+localStorage.getItem("yb_best")||0}catch(e){}
+function mark(ok){total++;if(ok){right++;streak++;if(streak>best){best=streak;try{localStorage.setItem("yb_best",best)}catch(e){}}}else streak=0;$("sc").textContent=right+" / "+total;$("st").textContent=best}
+function near(v,a,tol){if(!isFinite(v))return false;return Math.abs(v-a)<=Math.max(tol.abs||0,Math.abs(a)*(tol.rel||0))}
+function num(el){return parseFloat(String(el.value).replace(/[, %]/g,""))}
+// generic numeric question block
+function qset(qs,onAll){return qs.map((q,i)=>`<div class="q"><label>${q.l}${q.h?`<small>${q.h}</small>`:""}</label><input inputmode="decimal" id="q${i}" placeholder="${q.ph||""}"></div>`).join("")}
+function check(qs,workHTML,key){let all=true;qs.forEach((q,i)=>{const el=$("q"+i),ok=near(num(el),q.a,q.tol);el.className=ok?"right":"wrong";if(!ok)all=false});mark(all);if(all)done[key]=1;
+ $("fb").innerHTML=all?"✅ All correct.":"Some answers are off. Check the worked solution.";$("fb").style.color=all?"var(--ok)":"var(--bad)";$("work").innerHTML=workHTML;$("work").classList.add("show");tabs()}
+
+const MODS={
+ sigma:{n:"Sigma & DPMO",gen(){
+  const s=pick([{item:"wire harnesses",opp:["connector seated","pin crimp","label","wire routing","tie wrap spacing","continuity","insulation damage","length"]},{item:"machined brackets",opp:["hole diameter","hole position","flatness","edge break","surface finish","part marking"]},{item:"circuit board assemblies",opp:["solder joint","component polarity","missing part","conformal coat","torque on standoffs","label","cleanliness"]},{item:"inspection reports",opp:["part number","serial","date","measurements","signature","stamp","revision","tool ID","lot number","disposition"]}]);
+  const units=pick([200,250,400,500,800,1000,1200]),opp=s.opp.length,defects=R(3,Math.round(units*opp*0.012));
+  const N=units*opp,dpu=defects/units,dpmo=defects/N*1e6,yld=(N-defects)/N,sig=sigmaOf(yld);
+  const qs=[{l:"Defects per unit (DPU)",a:dpu,tol:{abs:.0051}},{l:"DPMO",a:dpmo,tol:{rel:.01,abs:1}},{l:"Yield (%)",a:yld*100,tol:{abs:.011}},{l:"Sigma level",h:"Use the 1.5σ shift",a:sig,tol:{abs:.06}}];
+  const html=`<div class="prob"><h3>Final inspection: ${s.item}</h3>An inspector checks a sample of <b>${f(units)}</b> ${s.item}. Each one has <b>${opp}</b> things that can go wrong: ${s.opp.join(", ")}. The inspector finds <b>${defects}</b> defects in total (some units have more than one).</div>${qset(qs)}
+   <div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="nx">New problem</button></div><div class="fb" id="fb"></div><div class="work" id="work"></div>`;
+  const work=`<b>Worked solution</b><br>Opportunities = ${f(units)} × ${opp} = <code>${f(N)}</code><br>DPU = ${defects} ÷ ${f(units)} = <code>${f(dpu,3)}</code><br>DPMO = ${defects} ÷ ${f(N)} × 1,000,000 = <code>${f(dpmo,0)}</code><br>Yield = (${f(N)} − ${defects}) ÷ ${f(N)} = <code>${f(yld*100,3)}%</code><br>Sigma = Z(${f(yld,5)}) + 1.5 = ${f(ppf(yld),2)} + 1.5 = <code>${f(sig,2)}</code><br><span class="small">A sigma table lookup gives the same answer within rounding.</span>`;
+  return {html,qs,work}}},
+ yield:{n:"FTY vs RTY",gen(){
+  const names=shuffle(["Machining","Deburr","Heat treat","Coating","Assembly","Torque","Functional test","Final inspection"]).slice(0,3);
+  let inN=pick([100,120,150,200,250]);const steps=[];names.forEach(n=>{const scrap=R(1,Math.round(inN*.08)),rework=R(1,Math.round(inN*.12));steps.push({n,in:inN,scrap,rework,out:inN-scrap});inN=inN-scrap});
+  const fty=steps.reduce((p,s)=>p*s.out/s.in,1),rty=steps.reduce((p,s)=>p*(s.in-s.scrap-s.rework)/s.in,1);
+  const qs=[{l:"Overall FTY (as a decimal)",a:fty,tol:{abs:.006}},{l:"Overall RTY (as a decimal)",a:rty,tol:{abs:.006}},{l:"Hidden-factory gap (FTY − RTY)",h:"How much the rework hides",a:fty-rty,tol:{abs:.008}}];
+  const W=340,bx=steps.map((s,i)=>{const x=10+i*112;return `<rect x="${x}" y="30" width="96" height="54" rx="10" fill="#eef0ff" stroke="#4f46e5"/><text x="${x+48}" y="52" text-anchor="middle" font-size="11" font-family="Outfit" font-weight="600">${s.n}</text><text x="${x+48}" y="72" text-anchor="middle" font-size="10" font-family="Martian Mono">${s.in} → ${s.out}</text><text x="${x+48}" y="104" text-anchor="middle" font-size="10" font-family="Outfit" fill="#b94532">scrap ${s.scrap} · rework ${s.rework}</text>`}).join("");
+  const html=`<div class="prob"><h3>Three-step line</h3>Parts flow through three steps. Reworked parts are fixed and continue, so they count as good output, but they weren't right the first time.<svg class="viz" viewBox="0 0 ${W} 115">${bx}</svg><table><tr><th>Step</th><th>In</th><th>Scrapped</th><th>Reworked</th><th>Out</th></tr>${steps.map(s=>`<tr><td>${s.n}</td><td>${s.in}</td><td>${s.scrap}</td><td>${s.rework}</td><td>${s.out}</td></tr>`).join("")}</table></div>${qset(qs)}
+   <div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="nx">New problem</button></div><div class="fb" id="fb"></div><div class="work" id="work"></div>`;
+  const work=`<b>Worked solution</b><br>FTY = ${steps.map(s=>`(${s.out}/${s.in})`).join(" × ")} = <code>${f(fty,3)}</code><br>RTY = ${steps.map(s=>`(${s.in}−${s.scrap}−${s.rework})/${s.in}`).join(" × ")} = <code>${f(rty,3)}</code><br>Gap = <code>${f(fty-rty,3)}</code>. That's the share of work that needed a second try, the "hidden factory."`;
+  return {html,qs,work}}},
+ pareto:{n:"Pareto",gen(){
+  const cats=shuffle(["Scratches","Wrong torque","Missing fastener","Burrs","Label error","Dent","Wrong part","Dimension out","Contamination","Loose connector"]).slice(0,7);
+  let w=cats.map((c,i)=>({c,v:i<2?R(40,90):R(4,30)}));w=shuffle(w);const tot=w.reduce((s,x)=>s+x.v,0);const sorted=[...w].sort((a,b)=>b.v-a.v);let cum=0;const vital=[];sorted.forEach(x=>{if(cum/tot<.8){vital.push(x.c)}cum+=x.v});
+  const qs=[];
+  const html=`<div class="prob"><h3>Defect tally, last month</h3>Pick the "vital few": the smallest set of categories, largest first, whose running total first reaches <b>80%</b> of all defects.<table><tr><th>Defect</th><th>Count</th></tr>${w.map(x=>`<tr><td>${x.c}</td><td>${x.v}</td></tr>`).join("")}<tr><td><b>Total</b></td><td><b>${tot}</b></td></tr></table><div class="checks" id="pc">${w.map(x=>`<label><input type="checkbox" value="${x.c}">${x.c}</label>`).join("")}</div></div>
+   <div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="nx">New problem</button></div><div class="fb" id="fb"></div><div class="work" id="work"></div>`;
+  cum=0;const bars=sorted.map((x,i)=>{cum+=x.v;return {...x,cp:cum/tot}});
+  const chart=()=>{const W=340,H=170,bw=(W-50)/bars.length,mx=sorted[0].v;let s=`<svg class="viz" viewBox="0 0 ${W} ${H+40}">`;bars.forEach((b,i)=>{const h=b.v/mx*(H-20),x=30+i*bw;s+=`<rect x="${x+3}" y="${H-h}" width="${bw-6}" height="${h}" rx="3" fill="${vital.includes(b.c)?"#4f46e5":"#c7cbef"}"/><text x="${x+bw/2}" y="${H+12}" font-size="8" text-anchor="end" transform="rotate(-35 ${x+bw/2} ${H+12})" font-family="Outfit">${b.c}</text>`});
+   s+=`<polyline fill="none" stroke="#e3a500" stroke-width="2.5" points="${bars.map((b,i)=>`${30+i*bw+bw/2},${H-b.cp*(H-20)}`).join(" ")}"/><line x1="30" x2="${W-10}" y1="${H-.8*(H-20)}" y2="${H-.8*(H-20)}" stroke="#e3a500" stroke-dasharray="4 4"/><text x="${W-12}" y="${H-.8*(H-20)-4}" font-size="9" text-anchor="end" fill="#a77900" font-family="Martian Mono">80%</text></svg>`;return s};
+  return {html,qs,custom(){const sel=[...document.querySelectorAll("#pc input")].filter(i=>i.checked).map(i=>i.value);const ok=sel.length===vital.length&&sel.every(c=>vital.includes(c));
+   document.querySelectorAll("#pc label").forEach(l=>{const v=l.querySelector("input").value,s=l.querySelector("input").checked;l.className=vital.includes(v)?(s?"right":"wrong"):(s?"wrong":"")});mark(ok);if(ok)done.pareto=1;
+   $("fb").innerHTML=ok?"✅ That's the vital few.":"Not quite. Green outlines show the vital few.";$("fb").style.color=ok?"var(--ok)":"var(--bad)";
+   $("work").innerHTML=`<b>Worked solution</b>${chart()}<span class="small">Sort largest first and add up: ${bars.map(b=>`${b.c} ${f(b.cp*100,0)}%`).join(" → ")}. The first ${vital.length} categories reach 80%. Fix those first.</span>`;$("work").classList.add("show");tabs()}}}},
+ sd:{n:"Standard deviation",gen(){
+  const s=pick([{t:"hole diameters",u:"mm",m:6.35,sd:.012,d:3},{t:"bolt torques",u:"N·m",m:25,sd:.6,d:1},{t:"shaft lengths",u:"mm",m:120,sd:.05,d:2},{t:"coating thickness",u:"µm",m:50,sd:2.2,d:1}]);
+  const n=R(5,7),x=Array.from({length:n},()=>+(s.m+s.sd*(Math.random()*2-1)*1.7).toFixed(s.d)),mean=x.reduce((a,b)=>a+b)/n,ss=x.reduce((a,v)=>a+(v-mean)**2,0),samp=Math.sqrt(ss/(n-1)),pop=Math.sqrt(ss/n);
+  const qs=[{l:"Mean",a:mean,tol:{abs:Math.pow(10,-s.d)*0.6}},{l:"Sample standard deviation (s)",h:"Divide by n − 1",a:samp,tol:{rel:.02,abs:Math.pow(10,-s.d-1)}},{l:"Population standard deviation (σ)",h:"Divide by N",a:pop,tol:{rel:.02,abs:Math.pow(10,-s.d-1)}}];
+  const html=`<div class="prob"><h3>Measured ${s.t} (${s.u})</h3>An inspector measures ${n} parts from today's run:<div class="mono2" style="margin:8px 0;font-size:15px">${x.join(", ")}</div>This is a <b>sample</b> of the day's parts. Find the mean and both standard deviations. Which one should you report for the day's run?</div>${qset(qs)}
+   <div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="nx">New problem</button></div><div class="fb" id="fb"></div><div class="work" id="work"></div>`;
+  const work=`<b>Worked solution</b><br>Mean = (${x.join(" + ")}) ÷ ${n} = <code>${f(mean,s.d+2)}</code><br>Sum of squared deviations = <code>${f(ss,6)}</code><br>s = √(${f(ss,6)} ÷ ${n-1}) = <code>${f(samp,s.d+2)}</code><br>σ = √(${f(ss,6)} ÷ ${n}) = <code>${f(pop,s.d+2)}</code><br>Report <b>s</b>: these parts are a sample of a bigger run, so dividing by n − 1 corrects for using the sample's own mean.`;
+  return {html,qs,work}}},
+ coq:{n:"Cost of quality",gen(){
+  const bank={Prevention:["Operator training on a new fixture","Adding an error-proofing pin to a jig","Qualifying a new supplier before first order","Writing clearer work instructions","Design review before release"],Appraisal:["Final inspection labor","Calibrating torque wrenches","Incoming material testing","Internal quality audit","CMM measurement of first articles"],"Internal failure":["Scrapped parts found before shipping","Rework labor to fix a bad weld","Re-testing a failed unit","Line downtime while sorting bad parts","Material review board meeting time"],"External failure":["Warranty repair at the customer","Customer return shipping","Field service trip to replace a part","Handling a customer complaint","Penalty for a late corrected delivery"]};
+  const cats=Object.keys(bank);const items=shuffle(cats.flatMap(c=>shuffle(bank[c]).slice(0,R(1,2)).map(t=>({t,c,$:R(2,40)*500}))));
+  const sum=c=>items.filter(i=>i.c===c).reduce((s,i)=>s+i.$,0),copq=sum("Internal failure")+sum("External failure"),coq=copq+sum("Prevention")+sum("Appraisal");
+  const qs=[{l:"CoPQ ($)",a:copq,tol:{abs:1}},{l:"CoQ ($)",a:coq,tol:{abs:1}}];
+  const html=`<div class="prob"><h3>Sort the quality costs</h3>Tag each cost, then total them.<div class="cards">${items.map((it,k)=>`<div class="card2" id="cd${k}"><p>${it.t} · <b class="mono2">$${f(it.$)}</b></p><div class="opts">${cats.map(c=>`<button data-k="${k}" data-c="${c}">${c}</button>`).join("")}</div></div>`).join("")}</div></div>${qset(qs)}
+   <div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="nx">New problem</button></div><div class="fb" id="fb"></div><div class="work" id="work"></div>`;
+  return {html,qs,init(){document.querySelectorAll(".card2 .opts button").forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b))})},
+   custom(){let tagsOK=true;items.forEach((it,k)=>{const sel=$("cd"+k).querySelector("button.sel");const ok=sel&&sel.dataset.c===it.c;if(!ok)tagsOK=false;$("cd"+k).className="card2 "+(ok?"right":"wrong");$("cd"+k).querySelectorAll("button").forEach(b=>{if(b.dataset.c===it.c)b.classList.add("ans");else if(b.classList.contains("sel"))b.classList.add("bad")})});
+    let numOK=true;qs.forEach((q,i)=>{const el=$("q"+i),ok=near(num(el),q.a,q.tol);el.className=ok?"right":"wrong";if(!ok)numOK=false});const ok=tagsOK&&numOK;mark(ok);if(ok)done.coq=1;
+    $("fb").innerHTML=ok?"✅ All correct.":"Check the green tags and the totals below.";$("fb").style.color=ok?"var(--ok)":"var(--bad)";
+    $("work").innerHTML=`<b>Worked solution</b><br>${cats.map(c=>`${c}: <code>$${f(sum(c))}</code>`).join("<br>")}<br>CoPQ = internal + external = <code>$${f(copq)}</code><br>CoQ = CoPQ + prevention + appraisal = <code>$${f(coq)}</code><br><span class="small">Rule of thumb: prevention stops defects from happening, appraisal finds them, internal failures are caught before the customer, external failures reach the customer.</span>`;$("work").classList.add("show");tabs()}}}},
+ muda:{n:"7 wastes",gen(){
+  const W={Overproduction:["Machining 500 brackets when the order was for 300, \"to be safe\"","Printing every report even though only one page is read"],Correction:["Reworking welds that failed inspection","Re-entering a serial number that was typed wrong"],Inventory:["Racks of finished parts waiting weeks for a customer order","A year's supply of fasteners stored in the aisle"],Motion:["A technician walking across the shop for a torque wrench every hour","Bending and reaching for parts in a bin placed on the floor"],Conveyance:["Moving parts between three buildings for different steps","Carrying paperwork to a second office for a signature"],"Over-processing":["Polishing an internal surface the customer never sees","Collecting the same data in two different systems"],Waiting:["Parts sitting until the only inspector is free","An assembler idle while waiting for a part to finish curing"]};
+  const keys=Object.keys(W);const items=shuffle(keys).slice(0,5).map(k=>({k,t:pick(W[k])}));
+  const html=`<div class="prob"><h3>Spot the waste</h3>Pick the type of waste (muda) for each example.<div class="cards">${items.map((it,i)=>`<div class="card2" id="m${i}"><p>${it.t}</p><div class="opts">${keys.map(k=>`<button data-k="${k}">${k}</button>`).join("")}</div></div>`).join("")}</div></div>
+   <div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="nx">New problem</button></div><div class="fb" id="fb"></div><div class="work" id="work"></div>`;
+  return {html,qs:[],init(){document.querySelectorAll(".card2 .opts button").forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b))})},
+   custom(){let n=0;items.forEach((it,i)=>{const sel=$("m"+i).querySelector("button.sel"),ok=sel&&sel.dataset.k===it.k;if(ok)n++;$("m"+i).className="card2 "+(ok?"right":"wrong");$("m"+i).querySelectorAll("button").forEach(b=>{if(b.dataset.k===it.k)b.classList.add("ans");else if(b.classList.contains("sel"))b.classList.add("bad")})});
+    const ok=n===items.length;mark(ok);if(ok)done.muda=1;$("fb").innerHTML=(ok?"✅ ":"")+n+" of "+items.length+" right.";$("fb").style.color=ok?"var(--ok)":"var(--bad)";
+    $("work").innerHTML="<b>Tip</b><br><b>Motion</b> is people moving; <b>conveyance</b> is moving the product or paperwork. <b>Over-processing</b> is doing more than the customer needs; <b>overproduction</b> is making more, or sooner, than needed.";$("work").classList.add("show");tabs()}}}},
+ cpm:{n:"Critical path",gen(){
+  const T=["Form team","Charter","Map process","Baseline data","Interviews","Baseline sigma","Sponsor review"];
+  // fixed structure, random durations
+  const d=T.map(()=>R(1,6));const pre=[[],[0],[0],[1,2],[1],[3],[4,5]];
+  const ES=[],EF=[];T.forEach((_,i)=>{ES[i]=Math.max(0,...pre[i].map(p=>EF[p]));EF[i]=ES[i]+d[i]});const dur=Math.max(...EF);
+  const LF=[],LS=[];for(let i=T.length-1;i>=0;i--){const succ=pre.map((p,j)=>p.includes(i)?j:-1).filter(j=>j>=0);LF[i]=succ.length?Math.min(...succ.map(j=>LS[j])):dur;LS[i]=LF[i]-d[i]}
+  const crit=T.map((t,i)=>LS[i]===ES[i]?t:null).filter(Boolean);
+  const pos=[[0,1],[1,0],[1,2],[2,1],[2,0],[3,1],[4,0.6]];const W=340,H=170,X=c=>14+c*66,Y=r=>18+r*58;
+  let s=`<svg class="viz" viewBox="0 0 ${W} ${H}"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>`;
+  pre.forEach((p,i)=>p.forEach(j=>{s+=`<line x1="${X(pos[j][0])+56}" y1="${Y(pos[j][1])+16}" x2="${X(pos[i][0])}" y2="${Y(pos[i][1])+16}" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>`}));
+  T.forEach((t,i)=>{s+=`<rect x="${X(pos[i][0])}" y="${Y(pos[i][1])}" width="56" height="32" rx="7" fill="#eef0ff" stroke="#4f46e5"/><text x="${X(pos[i][0])+28}" y="${Y(pos[i][1])+14}" text-anchor="middle" font-size="8.6" font-family="Outfit" font-weight="600">${t}</text><text x="${X(pos[i][0])+28}" y="${Y(pos[i][1])+27}" text-anchor="middle" font-size="10" font-family="Martian Mono" font-weight="700">${d[i]} d</text>`});s+="</svg>";
+  const qs=[{l:"Shortest possible project length (days)",a:dur,tol:{abs:.01}}];
+  const html=`<div class="prob"><h3>Define-phase plan</h3>Arrows show what must finish before the next task can start. Tasks without arrows between them can run at the same time.${s}</div>${qset(qs)}<p style="margin:6px 0 0;font-weight:600;font-size:15px">Tick every task on the critical path:</p><div class="checks" id="cc">${T.map(t=>`<label><input type="checkbox" value="${t}">${t}</label>`).join("")}</div>
+   <div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="nx">New problem</button></div><div class="fb" id="fb"></div><div class="work" id="work"></div>`;
+  return {html,qs,custom(){const el=$("q0"),okD=near(num(el),dur,{abs:.01});el.className=okD?"right":"wrong";const sel=[...document.querySelectorAll("#cc input")].filter(i=>i.checked).map(i=>i.value);const okC=sel.length===crit.length&&sel.every(t=>crit.includes(t));
+   document.querySelectorAll("#cc label").forEach(l=>{const v=l.querySelector("input").value,c=l.querySelector("input").checked;l.className=crit.includes(v)?(c?"right":"wrong"):(c?"wrong":"")});const ok=okD&&okC;mark(ok);if(ok)done.cpm=1;
+   $("fb").innerHTML=ok?"✅ Correct.":"Check the green tasks and the worked solution.";$("fb").style.color=ok?"var(--ok)":"var(--bad)";
+   $("work").innerHTML=`<b>Worked solution</b><br>Earliest finish of each task (start after all its arrows): ${T.map((t,i)=>`${t} <code>${EF[i]}</code>`).join(", ")}.<br>Project length = latest finish = <code>${dur} days</code>.<br>Critical path (no slack): <b>${crit.join(" → ")}</b>. Delay any of these and the whole project slips.`;$("work").classList.add("show");tabs()}}}}
+};
+
+// ---------- stats helpers ----------
+function lgam(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5];let y=x,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(const k of c)s+=k/++y;return -t+Math.log(2.5066282746310005*s/x)}
+function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-30)d=1e-30;d=1/d;let h=d;for(let m=1;m<=200;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<3e-12)break}return h}
+function ibeta(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b}
+const tTwo=(t,df)=>ibeta(df/2,.5,df/(df+t*t)); // two-sided p
+const fUpper=(F,d1,d2)=>ibeta(d2/2,d1/2,d2/(d2+d1*F)); // P(F>f)
+function invBis(fn,target,lo,hi){for(let i=0;i<100;i++){const m=(lo+hi)/2;fn(m)>target?lo=m:hi=m}return (lo+hi)/2}
+const tCrit=(df,a=.05)=>invBis(t=>tTwo(t,df),a,0,50),fCrit=(d1,d2,a=.05)=>invBis(F=>fUpper(F,d1,d2),a,0,200);
+const Phi=z=>{const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p};
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,sdev=a=>{const m=mean(a);return Math.sqrt(a.reduce((x,v)=>x+(v-m)**2,0)/(a.length-1))};
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+function optsHTML(id,arr){return `<div class="opts" id="${id}">${arr.map(a=>`<button data-v="${a}">${a}</button>`).join("")}</div>`}
+function bindOpts(){document.querySelectorAll(".opts").forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=()=>{g.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b))}))}
+function gradeOpt(id,ans){const g=$(id),sel=g.querySelector("button.sel");g.querySelectorAll("button").forEach(b=>{if(b.dataset.v===ans)b.classList.add("ans");else if(b.classList.contains("sel"))b.classList.add("bad")});return !!sel&&sel.dataset.v===ans}
+function gradeNums(qs){let ok=true;qs.forEach((q,i)=>{const el=$("q"+i),r=near(num(el),q.a,q.tol);el.className=r?"right":"wrong";if(!r)ok=false});return ok}
+function finish(ok,key,work){mark(ok);if(ok)done[key]=1;$("fb").innerHTML=ok?"✅ All correct.":"Some answers are off. Check the worked solution.";$("fb").style.color=ok?"var(--ok)":"var(--bad)";$("work").innerHTML=work;$("work").classList.add("show");tabs()}
+const BTN=`<div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="nx">New problem</button></div><div class="fb" id="fb"></div><div class="work" id="work"></div>`;
+
+Object.assign(MODS,{
+ cap:{n:"Capability",gen(){
+  const s=pick([{t:"bore diameter",u:"mm",nom:25,tol:.05,d:4},{t:"bracket thickness",u:"mm",nom:3.2,tol:.15,d:3},{t:"fastener torque",u:"N·m",nom:12,tol:1.2,d:2},{t:"seal compression",u:"%",nom:22,tol:4,d:2}]);
+  const LSL=s.nom-s.tol,USL=s.nom+s.tol,sd=+(s.tol/ (R(70,180)/100) /3).toFixed(s.d+1),mu=+(s.nom+(Math.random()*2-1)*s.tol*.45).toFixed(s.d);
+  const cp=(USL-LSL)/(6*sd),zu=(USL-mu)/sd,zl=(mu-LSL)/sd,cpk=Math.min(zu,zl)/3,out=(1-Phi(zu))+(1-Phi(zl));
+  const qs=[{l:"Cp",a:cp,tol:{abs:.02}},{l:"Cpk",a:cpk,tol:{abs:.02}},{l:"Expected % out of spec",h:"Both tails, normal model",a:out*100,tol:{abs:Math.max(.02,out*100*.06)}}];
+  const verdict=cpk>=1.33?"Capable (Cpk ≥ 1.33)":cpk>=1?"Marginal (1.0 to 1.33)":"Not capable (Cpk < 1.0)";
+  const html=`<div class="prob"><h3>Is the process capable? ${s.t}</h3>Spec: <b>${LSL.toFixed(s.d)} to ${USL.toFixed(s.d)} ${s.u}</b>. A stable process runs with mean <b>${mu} ${s.u}</b> and standard deviation <b>${sd} ${s.u}</b>.</div>${qset(qs)}<p style="margin:4px 0;font-weight:600;font-size:15px">Verdict:</p>${optsHTML("v1",["Capable (Cpk ≥ 1.33)","Marginal (1.0 to 1.33)","Not capable (Cpk < 1.0)"])}${BTN}`;
+  return {html,qs,init:bindOpts,custom(){const ok=gradeNums(qs)&gradeOpt("v1",verdict);finish(!!ok,"cap",`<b>Worked solution</b><br>Cp = (USL − LSL) ÷ 6σ = ${f(USL-LSL,s.d)} ÷ ${f(6*sd,s.d+2)} = <code>${f(cp,3)}</code><br>Z to USL = (${USL.toFixed(s.d)} − ${mu}) ÷ ${sd} = ${f(zu,2)} · Z to LSL = (${mu} − ${LSL.toFixed(s.d)}) ÷ ${sd} = ${f(zl,2)}<br>Cpk = smaller Z ÷ 3 = <code>${f(cpk,3)}</code><br>Out of spec = P(Z > ${f(zu,2)}) + P(Z > ${f(zl,2)}) = <code>${f(out*100,3)}%</code><br>Cp shows what the spread <i>could</i> do if centered; Cpk shows what it does where it actually sits. ${cp-cpk>.15?"Here centering the process is the quick win.":""}`)}}}},
+ spc:{n:"Control chart",gen(){
+  const m=R(40,60),sd=+(R(8,20)/10).toFixed(1),n=22;let x=Array.from({length:n},()=>+(m+sd*gauss()).toFixed(1));
+  const kind=pick(["spike","run","both","none"]);
+  if(kind==="spike"||kind==="both"){const i=R(6,n-2);x[i]=+(m+(Math.random()<.5?-1:1)*sd*R(42,50)/10).toFixed(1)}
+  if(kind==="run"||kind==="both"){const st=R(9,12);for(let i=st;i<st+9&&i<n;i++)x[i]=+(m+Math.abs(sd*gauss()*.6)+sd*.35).toFixed(1)}
+  const xb=mean(x),mr=x.slice(1).map((v,i)=>Math.abs(v-x[i])),mrb=mean(mr),UCL=xb+2.66*mrb,LCL=xb-2.66*mrb;
+  const sig=new Set();x.forEach((v,i)=>{if(v>UCL||v<LCL)sig.add(i)});let side=0,len=0;x.forEach((v,i)=>{const sd2=v>xb?1:v<xb?-1:0;if(sd2&&sd2===side)len++;else{side=sd2;len=1}if(len>=8)sig.add(i)});
+  const qs=[{l:"Center line (x̄)",a:xb,tol:{abs:.06}},{l:"UCL",h:"x̄ + 2.66 × average moving range",a:UCL,tol:{abs:.12}}];
+  const W=340,H=170,X=i=>24+i*(W-36)/(n-1),lo=Math.min(LCL,...x)-sd*.5,hi=Math.max(UCL,...x)+sd*.5,Y=v=>H-12-(v-lo)/(hi-lo)*(H-24);
+  let svg=`<svg class="viz" viewBox="0 0 ${W} ${H}" id="spcsvg">`;[[UCL,"UCL","#e8604c"],[xb,"x̄","#4f46e5"],[LCL,"LCL","#e8604c"]].forEach(([v,l,c])=>{svg+=`<line x1="20" x2="${W-6}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c}" stroke-dasharray="${l==="x̄"?"":"5 4"}" stroke-width="1.3"/><text x="${W-6}" y="${Y(v)-3}" font-size="9" text-anchor="end" fill="${c}" font-family="Martian Mono">${l}</text>`});
+  svg+=`<polyline fill="none" stroke="#94a3b8" stroke-width="1.3" points="${x.map((v,i)=>X(i)+","+Y(v)).join(" ")}"/>`+x.map((v,i)=>`<g class="pt" data-i="${i}" style="cursor:pointer"><circle cx="${X(i)}" cy="${Y(v)}" r="9" fill="transparent"/><circle cx="${X(i)}" cy="${Y(v)}" r="4.2" fill="#1f2a22" class="dotc"/></g><text x="${X(i)}" y="${H-1}" font-size="6.5" text-anchor="middle" fill="#5b6b5e" font-family="Martian Mono">${i+1}</text>`).join("")+"</svg>";
+  const html=`<div class="prob"><h3>Individuals chart: leak test readings</h3>Values: <span class="mono2" style="font-size:12px">${x.join(", ")}</span><br>Work out the center line and UCL, then <b>tap every point that signals a problem</b>: any point outside the limits, and the 8th (and later) point in a run of 8 or more on the same side of the center line. Tap again to unselect.${svg}</div>${qset(qs)}${BTN}`;
+  const chosen=new Set();
+  return {html,qs,init(){document.querySelectorAll("#spcsvg .pt").forEach(g=>g.onclick=()=>{const i=+g.dataset.i;chosen.has(i)?chosen.delete(i):chosen.add(i);g.querySelector(".dotc").setAttribute("fill",chosen.has(i)?"#4f46e5":"#1f2a22");g.querySelector(".dotc").setAttribute("r",chosen.has(i)?6:4.2)})},
+   custom(){const okN=gradeNums(qs);const okP=chosen.size===sig.size&&[...chosen].every(i=>sig.has(i));document.querySelectorAll("#spcsvg .pt").forEach(g=>{const i=+g.dataset.i,c=g.querySelector(".dotc");if(sig.has(i)){c.setAttribute("fill","#2e9e4f");c.setAttribute("r",6)}else if(chosen.has(i))c.setAttribute("fill","#e8604c")});
+    finish(okN&&okP,"spc",`<b>Worked solution</b><br>x̄ = <code>${f(xb,2)}</code> · average moving range = <code>${f(mrb,3)}</code><br>UCL = ${f(xb,2)} + 2.66 × ${f(mrb,3)} = <code>${f(UCL,2)}</code> · LCL = <code>${f(LCL,2)}</code><br>Signals (green): ${sig.size?[...sig].sort((a,b)=>a-b).map(i=>"#"+(i+1)).join(", "):"<b>none</b>. The process looks stable; don't react to normal noise."}<br><span class="small">2.66 = 3 ÷ 1.128, the constant that turns the average moving range into a 3-sigma limit.</span>`)}}}},
+ hyp:{n:"Hypothesis test",gen(){
+  const base=R(30,60),sd=+(R(25,60)/10).toFixed(1),eff=pick([0,0,sd*.4,sd*1.1,sd*1.6]),n1=R(8,12),n2=R(8,12);
+  const A=Array.from({length:n1},()=>+(base+sd*gauss()).toFixed(1)),B=Array.from({length:n2},()=>+(base-eff+sd*gauss()).toFixed(1));
+  const ma=mean(A),mb=mean(B),sa=sdev(A),sb=sdev(B),se=Math.sqrt(sa*sa/n1+sb*sb/n2),t=(ma-mb)/se,df=(sa*sa/n1+sb*sb/n2)**2/((sa**4)/(n1*n1*(n1-1))+(sb**4)/(n2*n2*(n2-1))),p=tTwo(Math.abs(t),df);
+  const dec=p<.05?"Reject H₀: the change made a difference":"Fail to reject H₀: no proof of a difference";
+  const qs=[{l:"t statistic (before − after)",h:"Welch two-sample t",a:t,tol:{abs:.06}},{l:"p-value",h:"Two-sided",a:p,tol:{abs:Math.max(.006,p*.06)}}];
+  const html=`<div class="prob"><h3>Did the new fixture cut cycle time?</h3>Assembly cycle times in minutes.<br><b>Before:</b> <span class="mono2">${A.join(", ")}</span><br><b>After:</b> <span class="mono2">${B.join(", ")}</span><br>H₀: the means are equal. Use α = 0.05.</div>${qset(qs)}<p style="margin:4px 0;font-weight:600;font-size:15px">Decision:</p>${optsHTML("v1",["Reject H₀: the change made a difference","Fail to reject H₀: no proof of a difference"])}${BTN}`;
+  return {html,qs,init:bindOpts,custom(){const ok=gradeNums(qs)&gradeOpt("v1",dec);finish(!!ok,"hyp",`<b>Worked solution</b><br>Before: mean ${f(ma,3)}, s ${f(sa,3)}, n ${n1} · After: mean ${f(mb,3)}, s ${f(sb,3)}, n ${n2}<br>SE = √(s₁²/n₁ + s₂²/n₂) = <code>${f(se,3)}</code><br>t = (${f(ma,3)} − ${f(mb,3)}) ÷ ${f(se,3)} = <code>${f(t,3)}</code>, df ≈ ${f(df,1)}<br>p = <code>${f(p,4)}</code> ${p<.05?"< 0.05, so reject H₀.":"≥ 0.05, so fail to reject H₀. That isn't proof there's no effect, only that this data can't show one."}`)}}}},
+ reg:{n:"Regression",gen(){
+  const n=R(7,9),b1=+(R(-30,40)/10).toFixed(1)||1.5,b0=R(20,60),noise=R(5,25)/10;const xs=shuffle(Array.from({length:12},(_,i)=>(i+1)*10)).slice(0,n).sort((a,b)=>a-b),ys=xs.map(x=>+(b0+b1*x/10+noise*gauss()).toFixed(1));
+  const mx=mean(xs),my=mean(ys),sxy=xs.reduce((s,x,i)=>s+(x-mx)*(ys[i]-my),0),sxx=xs.reduce((s,x)=>s+(x-mx)**2,0),syy=ys.reduce((s,y)=>s+(y-my)**2,0),slope=sxy/sxx,ic=my-slope*mx,r=sxy/Math.sqrt(sxx*syy),x0=R(2,11)*10+5,yhat=ic+slope*x0;
+  const qs=[{l:"Correlation r",a:r,tol:{abs:.01}},{l:"Slope",a:slope,tol:{abs:Math.max(.003,Math.abs(slope)*.02)}},{l:"Intercept",a:ic,tol:{abs:Math.max(.05,Math.abs(ic)*.01)}},{l:`Predicted y at x = ${x0}`,a:yhat,tol:{abs:Math.max(.08,Math.abs(yhat)*.01)}}];
+  const html=`<div class="prob"><h3>Cure temperature vs bond strength</h3><table><tr><th>Oven setting x</th>${xs.map(x=>`<td>${x}</td>`).join("")}</tr><tr><th>Strength y</th>${ys.map(y=>`<td>${y}</td>`).join("")}</tr></table>Fit a straight line by least squares.</div>${qset(qs)}${BTN}`;
+  return {html,qs,custom(){finish(gradeNums(qs),"reg",`<b>Worked solution</b><br>x̄ = ${f(mx,3)}, ȳ = ${f(my,3)}<br>Sxy = <code>${f(sxy,3)}</code>, Sxx = <code>${f(sxx,3)}</code>, Syy = <code>${f(syy,3)}</code><br>Slope = Sxy ÷ Sxx = <code>${f(slope,4)}</code> · Intercept = ȳ − slope × x̄ = <code>${f(ic,3)}</code><br>r = Sxy ÷ √(Sxx·Syy) = <code>${f(r,3)}</code> (r² = ${f(r*r,3)})<br>ŷ(${x0}) = ${f(ic,3)} + ${f(slope,4)} × ${x0} = <code>${f(yhat,3)}</code><br><span class="small">${x0>Math.max(...xs)||x0<Math.min(...xs)?"Careful: this x is outside the tested range, so the prediction is an extrapolation.":"Correlation shows a relationship, not proof of cause."}</span>`)}}}},
+ dist:{n:"Binomial & Poisson",gen(){
+  if(Math.random()<.5){const n=R(10,25),p=R(2,12)/100,k=R(0,3);const C=(n,k)=>{let c=1;for(let i=0;i<k;i++)c=c*(n-i)/(i+1);return c},px=C(n,k)*p**k*(1-p)**(n-k);let atLeast1=1-(1-p)**n;
+   const qs=[{l:`P(exactly ${k} defective)`,a:px,tol:{abs:.004}},{l:"P(at least 1 defective)",a:atLeast1,tol:{abs:.004}}];
+   return {html:`<div class="prob"><h3>Binomial: lot sampling</h3>A supplier's parts are <b>${p*100}%</b> defective. You pull <b>${n}</b> parts at random.</div>${qset(qs)}${BTN}`,qs,work:`<b>Worked solution</b><br>P(X = ${k}) = C(${n},${k}) × ${p}^${k} × ${f(1-p,2)}^${n-k} = <code>${f(px,4)}</code><br>P(X ≥ 1) = 1 − ${f(1-p,2)}^${n} = <code>${f(atLeast1,4)}</code>`}}
+  const lam=R(8,40)/10,k=R(0,4);const fact=n=>n<2?1:n*fact(n-1),pk=Math.exp(-lam)*lam**k/fact(k),p0=Math.exp(-lam),le2=[0,1,2].reduce((s,j)=>s+Math.exp(-lam)*lam**j/fact(j),0);
+  const qs=[{l:`P(exactly ${k} flaws)`,a:pk,tol:{abs:.004}},{l:"P(no flaws)",a:p0,tol:{abs:.004}},{l:"P(2 or fewer flaws)",a:le2,tol:{abs:.004}}];
+  return {html:`<div class="prob"><h3>Poisson: paint flaws</h3>Painted panels average <b>${lam}</b> small flaws each, at random.</div>${qset(qs)}${BTN}`,qs,work:`<b>Worked solution</b><br>P(X = k) = e^(−λ) λ^k ÷ k!, λ = ${lam}<br>P(X = ${k}) = <code>${f(pk,4)}</code> · P(X = 0) = <code>${f(p0,4)}</code> · P(X ≤ 2) = <code>${f(le2,4)}</code>`}}},
+ ss:{n:"Sample size",gen(){
+  if(Math.random()<.5){const sd=+(R(5,40)/10).toFixed(1),E=+(R(2,10)/10*sd).toFixed(2),cl=pick([[90,1.645],[95,1.96],[99,2.576]]),n=Math.ceil((cl[1]*sd/E)**2);
+   const qs=[{l:"Minimum sample size n",h:"Round up",a:n,tol:{abs:.01}}];
+   return {html:`<div class="prob"><h3>Estimate a mean</h3>Past data shows σ ≈ <b>${sd} mm</b>. You want to estimate the mean shaft length within <b>±${E} mm</b> at <b>${cl[0]}%</b> confidence (z = ${cl[1]}).</div>${qset(qs)}${BTN}`,qs,work:`<b>Worked solution</b><br>n = (z σ ÷ E)² = (${cl[1]} × ${sd} ÷ ${E})² = ${f((cl[1]*sd/E)**2,2)} → round up to <code>${n}</code>`}}
+  const p=R(5,50)/100,E=pick([.02,.03,.04,.05]),cl=pick([[90,1.645],[95,1.96]]),n=Math.ceil(cl[1]**2*p*(1-p)/E**2);
+  const qs=[{l:"Minimum sample size n",h:"Round up",a:n,tol:{abs:.01}}];
+  return {html:`<div class="prob"><h3>Estimate a proportion</h3>You expect about <b>${Math.round(p*100)}%</b> of service tickets to be repeats. You want the estimate within <b>±${E*100}%</b> at <b>${cl[0]}%</b> confidence (z = ${cl[1]}).</div>${qset(qs)}${BTN}`,qs,work:`<b>Worked solution</b><br>n = z² p (1 − p) ÷ E² = ${cl[1]}² × ${p} × ${f(1-p,2)} ÷ ${E}² = ${f(cl[1]**2*p*(1-p)/E**2,1)} → round up to <code>${n}</code>`}}},
+ anova:{n:"One-way ANOVA",gen(){
+  const g=3,n=5,base=R(40,70),sd=+(R(10,30)/10).toFixed(1),shift=pick([0,sd*.5,sd*1.5,sd*2.5]);const names=["Supplier A","Supplier B","Supplier C"];
+  const G=names.map((nm,i)=>Array.from({length:n},()=>+(base+(i===2?shift:0)+sd*gauss()).toFixed(1)));
+  const gm=mean(G.flat()),ssb=G.reduce((s,a)=>s+n*(mean(a)-gm)**2,0),ssw=G.reduce((s,a)=>s+a.reduce((t,v)=>t+(v-mean(a))**2,0),0),dfb=g-1,dfw=g*n-g,F=(ssb/dfb)/(ssw/dfw),p=fUpper(F,dfb,dfw),Fc=fCrit(dfb,dfw);
+  const dec=p<.05?"At least one supplier differs":"No proof the suppliers differ";
+  const qs=[{l:"SS between",a:ssb,tol:{rel:.02,abs:.05}},{l:"SS within",a:ssw,tol:{rel:.02,abs:.05}},{l:"F",a:F,tol:{rel:.03,abs:.03}}];
+  return {html:`<div class="prob"><h3>Tensile strength by supplier (ksi)</h3><table>${G.map((a,i)=>`<tr><th>${names[i]}</th>${a.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</table>α = 0.05. F critical (${dfb}, ${dfw}) = <b>${f(Fc,2)}</b>.</div>${qset(qs)}<p style="margin:4px 0;font-weight:600;font-size:15px">Decision:</p>${optsHTML("v1",["At least one supplier differs","No proof the suppliers differ"])}${BTN}`,qs,init:bindOpts,
+   custom(){const ok=gradeNums(qs)&gradeOpt("v1",dec);finish(!!ok,"anova",`<b>Worked solution</b><br>Group means: ${G.map((a,i)=>`${names[i]} ${f(mean(a),2)}`).join(", ")} · grand mean ${f(gm,3)}<br>SSB = Σ n(group mean − grand mean)² = <code>${f(ssb,3)}</code> (df ${dfb})<br>SSW = Σ (x − group mean)² = <code>${f(ssw,3)}</code> (df ${dfw})<br>F = (SSB/${dfb}) ÷ (SSW/${dfw}) = <code>${f(F,3)}</code>, p = ${f(p,4)}<br>${F>Fc?"F is above the critical value: at least one mean differs. ANOVA doesn't say which, so follow up with pairwise comparisons.":"F is below the critical value: no proof of a difference."}`)}}}},
+ doe:{n:"2² DOE",gen(){
+  const fa=pick([["Cure temp","150 °C","180 °C"],["Clamp force","Low","High"],["Feed rate","Slow","Fast"]]),fb=pick([["Surface prep","Wipe","Abrade"],["Dwell time","30 s","60 s"],["Coolant","Off","On"]]);
+  const b0=R(40,70),ea=R(-12,12),eb=R(-12,12),eab=pick([0,0,R(-8,8)]),y=[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>+(b0+ea/2*a+eb/2*b+eab/2*a*b+gauss()*.6).toFixed(1));
+  const A=(y[1]+y[3]-y[0]-y[2])/2,B=(y[2]+y[3]-y[0]-y[1])/2,AB=(y[0]+y[3]-y[1]-y[2])/2;const big=[["A",A],["B",B],["AB interaction",AB]].sort((p,q)=>Math.abs(q[1])-Math.abs(p[1]))[0][0];
+  const qs=[{l:`Main effect of A (${fa[0]})`,a:A,tol:{abs:.06}},{l:`Main effect of B (${fb[0]})`,a:B,tol:{abs:.06}},{l:"AB interaction effect",a:AB,tol:{abs:.06}}];
+  return {html:`<div class="prob"><h3>Bond strength experiment</h3>Four runs, every combination of two factors at two levels (− / +).<table><tr><th>Run</th><th>A: ${fa[0]}</th><th>B: ${fb[0]}</th><th>Strength</th></tr>${[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b],i)=>`<tr><td>${i+1}</td><td>${a<0?"− "+fa[1]:"+ "+fa[2]}</td><td>${b<0?"− "+fb[1]:"+ "+fb[2]}</td><td>${y[i]}</td></tr>`).join("")}</table>Effect = average at + minus average at −.</div>${qset(qs)}<p style="margin:4px 0;font-weight:600;font-size:15px">Biggest effect:</p>${optsHTML("v1",["A","B","AB interaction"])}${BTN}`,qs,init:bindOpts,
+   custom(){const ok=gradeNums(qs)&gradeOpt("v1",big);finish(!!ok,"doe",`<b>Worked solution</b><br>A = [(${y[1]} + ${y[3]}) − (${y[0]} + ${y[2]})] ÷ 2 = <code>${f(A,2)}</code><br>B = [(${y[2]} + ${y[3]}) − (${y[0]} + ${y[1]})] ÷ 2 = <code>${f(B,2)}</code><br>AB = [(${y[0]} + ${y[3]}) − (${y[1]} + ${y[2]})] ÷ 2 = <code>${f(AB,2)}</code><br>${Math.abs(AB)>Math.min(Math.abs(A),Math.abs(B))?"The interaction is big: the best setting of one factor depends on the other, so don't judge factors one at a time.":"Main effects dominate; the interaction is small."}`)}}}},
+ vsm:{n:"Value stream",gen(){
+  const st=shuffle(["Receive","Cut","Machine","Deburr","Inspect","Pack","Weld","Paint"]).slice(0,5).map(n=>({n,ct:R(20,140),wait:R(10,240)}));
+  const shift=pick([7.5,8,10]),demand=pick([120,150,200,240,300]),takt=shift*3600/demand,va=st.reduce((s,x)=>s+x.ct,0),lead=va+st.reduce((s,x)=>s+x.wait*60,0),pce=va/lead,bott=st.reduce((a,b)=>b.ct>a.ct?b:a).n;
+  const over=st.filter(x=>x.ct>takt).map(x=>x.n);
+  const qs=[{l:"Takt time (seconds per part)",a:takt,tol:{abs:.6}},{l:"Total lead time (seconds)",a:lead,tol:{abs:1}},{l:"Process cycle efficiency (%)",h:"Value-added time ÷ lead time",a:pce*100,tol:{abs:.05}}];
+  return {html:`<div class="prob"><h3>Value stream: bracket line</h3>Demand is <b>${demand} parts per ${shift}-hour shift</b>. Treat every step's cycle time as value-added and every wait as waste.<table><tr><th>Step</th><th>Cycle time (s)</th><th>Wait before next (min)</th></tr>${st.map(x=>`<tr><td>${x.n}</td><td>${x.ct}</td><td>${x.wait}</td></tr>`).join("")}</table></div>${qset(qs)}<p style="margin:4px 0;font-weight:600;font-size:15px">Bottleneck step:</p>${optsHTML("v1",st.map(x=>x.n))}${BTN}`,qs,init:bindOpts,
+   custom(){const ok=gradeNums(qs)&gradeOpt("v1",bott);finish(!!ok,"vsm",`<b>Worked solution</b><br>Takt = available time ÷ demand = ${shift} × 3,600 ÷ ${demand} = <code>${f(takt,1)} s</code><br>Value-added = ${st.map(x=>x.ct).join(" + ")} = ${f(va)} s<br>Lead time = ${f(va)} + (${st.map(x=>x.wait).join(" + ")}) × 60 = <code>${f(lead)} s</code><br>PCE = ${f(va)} ÷ ${f(lead)} = <code>${f(pce*100,2)}%</code><br>Bottleneck = longest cycle time: <b>${bott}</b>. ${over.length?`${over.join(", ")} ${over.length>1?"are":"is"} slower than takt, so the line can't meet demand without fixing ${over.length>1?"them":"it"}.`:"Every step is faster than takt, so the line can meet demand."} Almost all lead time is waiting, which is typical.`)}}}}
+});
+const BELTS={Yellow:["sigma","yield","pareto","sd","coq","muda","cpm"],Green:["cap","spc","dist","hyp","reg","ss"],Black:["anova","doe","vsm"]};
+const BELTCH={Yellow:"Chapters 1 to 12",Green:"Chapters 13 to 25",Black:"Chapters 26 to 34"};
+let belt="Yellow";
+let cur="sigma",curGen=null;
+function tabs(){$("belts").innerHTML=Object.keys(BELTS).map(b=>`<button class="belt${b===belt?" on":""} b-${b}" data-b="${b}">${b} Belt<small>${BELTCH[b]}</small></button>`).join("");document.querySelectorAll(".belt").forEach(x=>x.onclick=()=>{belt=x.dataset.b;cur=BELTS[belt][0];load()});$("tabs").innerHTML=BELTS[belt].map(k=>`<button class="tab${k===cur?" on":""}" data-k="${k}">${MODS[k].n}<span class="dot${done[k]?" ok":""}"></span></button>`).join("");document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{cur=b.dataset.k;load()})}
+function load(){tabs();curGen=MODS[cur].gen();$("mod").innerHTML=curGen.html;curGen.init&&curGen.init();
+ $("chk").onclick=()=>curGen.custom?curGen.custom():check(curGen.qs,curGen.work,cur);$("nx").onclick=load}
+load();
+
+// ----- navigation -----
+function showSec(k){document.querySelectorAll(".sec").forEach(x=>x.classList.toggle("on",x.id==="sec-"+k));document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.s===k));try{localStorage.setItem("ss_sec",k)}catch(e){}window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>showSec(b.dataset.s));document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>showSec(b.dataset.go));
+let lastSec="start";try{lastSec=localStorage.getItem("ss_sec")||"start"}catch(e){}showSec(lastSec);
+
+document.querySelectorAll(".vz .stop").forEach(g=>{g.onclick=()=>showSec(g.dataset.go);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showSec(g.dataset.go)}}});
+document.querySelectorAll(".tmap .tchip").forEach(b=>b.onclick=()=>{belt=b.dataset.belt;cur=b.dataset.k;load();const t=$("belts");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})});
+// ----- cert quiz -----
+const ans={};document.querySelectorAll('[id^="cq"]').forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=()=>{g.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b));ans[g.id]=b.dataset.v;recommend()}));
+function recommend(){if(Object.keys(ans).length<4)return;const exp=ans.cq0,bud=ans.cq1,goal=ans.cq2,emp=ans.cq3;let title,why=[],steps=[];
+ if(emp==="Yes: ASQ"){if(exp==="3 or more"){title="ASQ Certified Six Sigma Green Belt (CSSGB)";why.push("Your employer or target jobs name ASQ, and you meet its 3-year experience rule.")}else{title="Start with ASQ Yellow Belt or a CSSC belt now, then ASQ Green Belt once you have 3 years of experience";why.push("ASQ's Green Belt needs 3 years of full-time paid experience in the topics.")}}
+ else if(emp==="Yes: IASSC"){title="IASSC Certified Lean Six Sigma Green Belt (ICGB)";why.push("It's the one named, has no prerequisites, and is a closed-book proctored exam.")}
+ else if(emp==="Yes: CSSC"){title=goal==="Lead improvement projects"?"CSSC Black Belt":"CSSC Green Belt";why.push("It's the one named, has no prerequisites, and is open book with no renewal.")}
+ else if(goal==="Learn the basics fast"){title="CSSC White Belt (free), then Yellow Belt ($99)";why.push("Cheapest way in, open book, lifetime, and you can study from CSSC's free guide.")}
+ else if(goal==="Build a quality or operations career"&&exp==="3 or more"&&bud!=="Under $150"){title="ASQ Certified Six Sigma Green Belt (CSSGB)";why.push("ASQ is a long-standing name in quality jobs, and you meet the experience rule.")}
+ else if(goal==="Lead improvement projects"){title=exp==="3 or more"?"Green Belt now, then a Black Belt after you've led 1 or 2 real projects":"Green Belt now, then lead real projects before a Black Belt";why.push("Black Belts are expected to lead projects. ASQ's Black Belt requires documented projects.")}
+ else {title=bud==="Under $150"?"CSSC Yellow Belt ($99), then CSSC Green Belt":"CSSC Green Belt";why.push("No prerequisites, open book, lifetime credential, lowest cost to get a real belt on your resume.")}
+ if(bud==="My employer will pay")why.push("Since your employer pays, ask HR which certifier they prefer before you book.");
+ if(exp==="Less than 3")why.push("Less than 3 years of experience rules out ASQ Green Belt for now, but not CSSC or IASSC.");
+ window._recTxt="";steps=["Study: the free CSSC guide covers all belts. Practice with section 3 of this tool.","Book the exam on the certifier's site (links in the table below).","While studying, start a small real project (section 4). A cert plus a project beats a cert alone."];
+ $("rec").innerHTML=`<h3>Recommended: ${title}</h3><ul style="margin:6px 0;padding-left:20px">${why.map(w=>`<li>${w}</li>`).join("")}</ul><b>Next steps</b><ol style="margin:4px 0;padding-left:20px">${steps.map(w=>`<li>${w}</li>`).join("")}</ol><p class="small" style="margin:6px 0 0">General guidance from published requirements, not career advice for your exact situation.</p>`;$("rec").classList.add("show");window._recTxt=`Recommended: ${title}\n${why.map(w=>"- "+w).join("\n")}\nNext steps:\n${steps.map((w,i)=>(i+1)+". "+w).join("\n")}`}
+// ----- project charter -----
+const EX={work:{p_name:"Cut rework on bracket line",p_prob:"Since March, 9% of brackets from Line 2 need rework before shipping, mostly for burrs and hole position. It costs about 30 labor hours a month and delays orders.",p_metric:"% of brackets reworked",p_unit:"%",p_base:"9",p_goal:"3",p_date:"8 weeks",p_scope:"Line 2, first shift; not supplier material issues",w1:"Brackets fail inspection for burrs.",w2:"Deburring is skipped on rush orders.",w3:"Deburr station is across the shop.",w4:"Layout was set before the new CNC was added.",w5:"Nobody owns the line layout.",p_fix:"Move a deburr bench next to the CNC and add a deburr check to the traveler.",p_ctrl:"Traveler sign-off box, weekly rework chart posted at the line, line lead owns it.",p_save:"about $9,000 per year (25 hrs/month × $30/hr × 12)"},
+ office:{p_name:"Speed up purchase approvals",p_prob:"Purchase requests take an average of 6 business days to approve, causing late material orders.",p_metric:"Average approval time",p_unit:"business days",p_base:"6",p_goal:"2",p_date:"6 weeks",p_scope:"Requests under $5,000; not capital purchases",w1:"Requests wait in managers' inboxes.",w2:"Forms often come back for missing info.",w3:"The form doesn't say which fields are required.",w4:"The form hasn't been updated in years.",w5:"No one owns the form.",p_fix:"Required fields and a checklist on the form; auto-approve under $500.",p_ctrl:"Monthly report of approval times; form owner named.",p_save:"Fewer rush shipping fees, about $4,000 per year"},
+ life:{p_name:"Stop being late to work",p_prob:"I was late 7 of the last 20 workdays, by 5 to 15 minutes.",p_metric:"Late days per month",p_unit:"days",p_base:"7",p_goal:"1",p_date:"4 weeks",p_scope:"Weekday mornings only",w1:"I leave the house late.",w2:"I spend 10+ minutes finding things.",w3:"Keys, badge and lunch aren't ready.",w4:"I don't prep at night.",w5:"I don't have an evening routine.",p_fix:"Pack lunch and set out keys and badge at night; hook by the door.",p_ctrl:"Checklist on the door; track late days for a month.",p_save:"Less stress, no late write-ups"}};
+document.querySelectorAll("#ex button").forEach(b=>b.onclick=()=>{const e=EX[b.dataset.ex];Object.entries(e).forEach(([k,v])=>$(k).value=v);makeCharter()});
+const V=id=>$(id).value.trim();
+function makeCharter(){const b=parseFloat(V("p_base")),g=parseFloat(V("p_goal"));const pct=isFinite(b)&&isFinite(g)&&b?Math.round(Math.abs(b-g)/b*100):null;const whys=["w1","w2","w3","w4","w5"].map(V).filter(Boolean);
+ const t=`PROJECT CHARTER: ${V("p_name")||"(name)"}
+
+DEFINE
+Problem: ${V("p_prob")||"(problem)"}
+Metric: ${V("p_metric")||"(metric)"} · Baseline: ${V("p_base")||"?"} ${V("p_unit")} · Goal: ${V("p_goal")||"?"} ${V("p_unit")}${pct!==null?` (${pct}% ${g<b?"reduction":"increase"})`:""} · Deadline: ${V("p_date")||"?"}
+Scope: ${V("p_scope")||"(in / out)"}
+
+MEASURE
+Collect ${V("p_metric")||"the metric"} the same way for 2 to 4 weeks before changing anything.
+
+ANALYZE (5 Whys)
+${whys.length?whys.map((w,i)=>`${i+1}. ${w}`).join("\n"):"(why chain)"}
+Root cause: ${whys[whys.length-1]||"(root cause)"}
+
+IMPROVE
+${V("p_fix")||"(fix)"}
+
+CONTROL
+${V("p_ctrl")||"(how it stays fixed)"}
+
+Estimated benefit: ${V("p_save")||"(optional)"}`;
+ $("charter").textContent=t;$("charter").style.display="block"}
+$("mk").onclick=makeCharter;$("cp").onclick=()=>{if($("charter").style.display==="none")makeCharter();navigator.clipboard&&navigator.clipboard.writeText($("charter").textContent);$("cp").textContent="Copied ✓";setTimeout(()=>$("cp").textContent="Copy",1500)};
+
+// ----- autosave + download -----
+const SAVE_IDS=["p_name","p_prob","p_metric","p_unit","p_base","p_goal","p_date","p_scope","w1","w2","w3","w4","w5","p_fix","p_ctrl","p_save","b_verb","b_what","b_from","b_to","b_unit","b_time","b_how","b_imp"];
+const SKEY="ss_plan_v1";let saveT;
+function savePlan(){const o={};SAVE_IDS.forEach(id=>o[id]=$(id).value);o.ans=ans;try{localStorage.setItem(SKEY,JSON.stringify(o));["sv1","sv2"].forEach(i=>$(i).textContent="Saved in this browser ✓")}catch(e){}}
+function loadPlan(){let o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||"null")}catch(e){}if(!o)return;SAVE_IDS.forEach(id=>{if(o[id]!=null)$(id).value=o[id]});
+ if(o.ans)Object.entries(o.ans).forEach(([g,v])=>{const b=document.querySelector(`#${g} button[data-v="${CSS.escape(v)}"]`);if(b)b.click()});
+ if(V("p_name")||V("p_prob"))makeCharter();if(V("b_what"))$("bb").click()}
+SAVE_IDS.forEach(id=>$(id).addEventListener("input",()=>{clearTimeout(saveT);saveT=setTimeout(savePlan,400)}));
+document.querySelectorAll('[id^="cq"] button,#ex button').forEach(b=>b.addEventListener("click",()=>setTimeout(savePlan,50)));
+loadPlan();
+$("clr").onclick=()=>{if(!$("clr").dataset.c){$("clr").dataset.c=1;$("clr").textContent="Tap again to clear everything";return}
+ try{localStorage.removeItem(SKEY)}catch(e){}SAVE_IDS.forEach(id=>{$(id).value=$(id).tagName==="SELECT"?$(id).options[0].value:""});$("charter").style.display="none";$("bullet").style.display="none";$("rec").classList.remove("show");document.querySelectorAll('[id^="cq"] button').forEach(b=>b.classList.remove("sel"));for(const k in ans)delete ans[k];
+ delete $("clr").dataset.c;$("clr").textContent="Cleared ✓";setTimeout(()=>$("clr").textContent="Clear my saved answers",1500)};
+function planText(){makeCharter();if(V("b_what"))$("bb").click();
+ return `MY SIX SIGMA PLAN
+Made with Six Sigma from Zero · ${new Date().toLocaleDateString()}
+
+1. CERTIFICATION
+${window._recTxt||"(Answer the 4 questions in 'Pick a cert')"}
+
+2. PROJECT CHARTER
+${$("charter").textContent}
+
+3. RESUME BULLET
+${$("bullet").style.display!=="none"?$("bullet").textContent:"(Build one in 'Resume & promotion')"}
+
+4. PROMOTION CHECKLIST
+[ ] Pick a problem my boss cares about
+[ ] Measure a 2 to 4 week baseline
+[ ] Get a sponsor
+[ ] Run DMAIC, keep the charter updated
+[ ] Measure after, same way
+[ ] Share results in 5 minutes
+[ ] Add the bullet to resume and LinkedIn
+[ ] Ask for the next step with evidence
+`}
+async function downloadPlan(btn){const txt=planText(),filename="my-six-sigma-plan.txt";let ok=false;
+ try{if(window.claude&&claude.use){const d=await Promise.race([claude.use("downloads"),new Promise(r=>setTimeout(()=>r(null),3000))]);if(d){await d.save({filename,data:txt});ok=true}}}catch(e){}
+ if(!ok){try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);ok=true}catch(e){}}
+ if(!ok&&navigator.clipboard){navigator.clipboard.writeText(txt);btn.textContent="Copied instead ✓"}else btn.textContent="Downloaded ✓";
+ setTimeout(()=>btn.textContent="Download my plan",1800)}
+$("dl1").onclick=e=>downloadPlan(e.currentTarget);$("dl2").onclick=e=>downloadPlan(e.currentTarget);
+
+// ----- bullet -----
+$("bb").onclick=()=>{const a=parseFloat(V("b_from")),z=parseFloat(V("b_to"));let pct="";if(isFinite(a)&&isFinite(z)&&a)pct=Math.round(Math.abs(a-z)/a*100)+"% ";
+ const u=V("b_unit"),rng=isFinite(a)&&isFinite(z)?` (from ${a}${u==="%"?"%":" "+u} to ${z}${u==="%"?"%":" "+u})`:"";
+ const t=`${V("b_verb")} ${V("b_what")||"[what]"} ${pct?"by "+pct.trim():""}${rng}${V("b_time")?" "+V("b_time"):""}${V("b_how")?" by "+V("b_how"):""}${V("b_imp")?", "+V("b_imp"):""}.`.replace(/\s+/g," ").replace(" .",".");
+ $("bullet").textContent="• "+t;$("bullet").style.display="block"};
+$("bc").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($("bullet").textContent);$("bc").textContent="Copied ✓";setTimeout(()=>$("bc").textContent="Copy",1500)};
+</script>
+</body>
+</html>
